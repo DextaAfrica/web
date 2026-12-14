@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "react";
+import type { HTMLAttributes, ReactNode } from "react";
 import { cn } from "@/lib/cn";
 import { createVariants, type VariantProps } from "@/lib/variants";
 
@@ -20,7 +20,8 @@ const headingVariants = createVariants({
 });
 
 export interface HeadingProps
-  extends HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
+  extends HTMLAttributes<HTMLHeadingElement>,
+    VariantProps<typeof headingVariants> {
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 }
 
@@ -48,7 +49,9 @@ const textVariants = createVariants({
   },
 });
 
-export interface TextProps extends HTMLAttributes<HTMLElement>, VariantProps<typeof textVariants> {
+export interface TextProps
+  extends HTMLAttributes<HTMLElement>,
+    VariantProps<typeof textVariants> {
   as?: "p" | "span" | "div" | undefined;
 }
 
@@ -57,5 +60,23 @@ export function Text({ as: Tag = "p", variant, className, children, ...props }: 
     <Tag className={cn(textVariants({ variant }), className)} {...props}>
       {children}
     </Tag>
+  );
+}
+
+export interface EyebrowProps extends HTMLAttributes<HTMLSpanElement> {
+  children: ReactNode;
+}
+
+export function Eyebrow({ className, children, ...props }: EyebrowProps) {
+  return (
+    <span
+      className={cn(
+        "text-caption font-medium tracking-[1.12px] text-brand-primary uppercase",
+        className,
+      )}
+      {...props}
+    >
+      {children}
+    </span>
   );
 }

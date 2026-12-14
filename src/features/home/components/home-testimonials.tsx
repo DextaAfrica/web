@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
 import { TESTIMONIALS } from "../data";
 
 export function HomeTestimonials() {
@@ -14,14 +14,12 @@ export function HomeTestimonials() {
   const handleNext = () => setIndex((prev) => (prev + 1) % total);
 
   return (
-    <section className="bg-background py-20 md:py-28">
+    <Section surface="white" spacing="md">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="flex flex-col gap-4">
-              <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                Testimonials
-              </span>
+              <Eyebrow>Testimonials</Eyebrow>
               <Heading as="h2" size="xl" className="font-normal">
                 Real People.
                 <br />
@@ -56,7 +54,7 @@ export function HomeTestimonials() {
                     alt={active.author}
                     fill
                     sizes="192px"
-                    className="object-cover"
+                    className="object-cover object-top"
                   />
                 </div>
 
@@ -116,6 +114,6 @@ export function HomeTestimonials() {
           </div>
         </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }

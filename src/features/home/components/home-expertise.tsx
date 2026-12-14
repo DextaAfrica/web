@@ -1,19 +1,16 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
 import { EXPERTISE_ITEMS } from "../data";
 
 export function HomeExpertise() {
   return (
-    <section className="bg-surface-dark py-20 text-text-inverse md:py-28 lg:py-32">
+    <Section surface="dark" spacing="lg">
       <Container>
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="flex flex-col justify-between gap-10 lg:col-span-5">
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-4">
-                <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                  Our expertise
-                </span>
+                <Eyebrow>Our expertise</Eyebrow>
                 <Heading as="h2" size="xl" className="font-normal text-text-inverse">
                   From Land to
                   <br />
@@ -33,7 +30,7 @@ export function HomeExpertise() {
                 alt="Dexta Africa real estate advisory session"
                 fill
                 sizes="(max-width: 1024px) 100vw, 416px"
-                className="object-cover object-bottom"
+                className="object-cover object-top"
               />
             </div>
           </Reveal>
@@ -62,25 +59,14 @@ export function HomeExpertise() {
                   {item.description}
                 </Text>
 
-                <Link
-                  href={item.href}
-                  className="mt-6 inline-flex items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-                >
-                  <span>Explore</span>
-                  <img
-                    src="/images/brand/arrow-up-right.svg"
-                    alt=""
-                    aria-hidden="true"
-                    width={22}
-                    height={22}
-                    className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                  />
-                </Link>
+                <ActionLink href={item.href} className="mt-6">
+                  Explore
+                </ActionLink>
               </Reveal>
             ))}
           </div>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

@@ -1,24 +1,19 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { ROUTES } from "@/lib/routes";
 import { HOME_FAQS } from "../data";
 
 export function HomeFaq() {
   const [openId, setOpenId] = useState<string | null>(HOME_FAQS[0]?.id ?? null);
 
   return (
-    <section
-      id="faq"
-      className="scroll-mt-24 border-t border-border-subtle bg-background py-20 md:py-28 lg:py-32"
-    >
+    <Section id="faq" surface="white" spacing="lg" bordered className="scroll-mt-24">
       <Container>
         <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-12">
           <Reveal className="flex flex-col gap-4 lg:sticky lg:top-28 lg:col-span-4">
-            <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-              FAQ
-            </span>
+            <Eyebrow>FAQ</Eyebrow>
             <Heading as="h2" size="xl" className="font-normal">
               Frequently Asked
               <br />
@@ -28,20 +23,9 @@ export function HomeFaq() {
               Clear answers on how Dexta Africa develops, verifies, and delivers residential and
               investment properties.
             </Text>
-            <Link
-              href="/book-inspection"
-              className="group mt-2 inline-flex w-fit items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-            >
-              <span>Speak to an Advisor</span>
-              <img
-                src="/images/brand/arrow-up-right.svg"
-                alt=""
-                aria-hidden="true"
-                width={22}
-                height={22}
-                className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
+            <ActionLink href={ROUTES.BOOK_INSPECTION} className="mt-2">
+              Speak to an Advisor
+            </ActionLink>
           </Reveal>
 
           <Reveal delayMs={100} className="border-b border-border-subtle lg:col-span-8">
@@ -93,6 +77,6 @@ export function HomeFaq() {
           </Reveal>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

@@ -1,20 +1,15 @@
 import Image from "next/image";
-import Link from "next/link";
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { ROUTES } from "@/lib/routes";
 
 export function HomeAbout() {
   return (
-    <section
-      id="about"
-      className="scroll-mt-24 border-t border-border-subtle bg-background py-20 md:py-28 lg:py-32"
-    >
+    <Section id="about" surface="white" spacing="lg" bordered className="scroll-mt-24">
       <Container>
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
-          <Reveal className="flex flex-col justify-between gap-10 lg:col-span-5">
+        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="flex flex-col justify-between gap-10 lg:col-span-5 lg:py-2">
             <div className="flex flex-col gap-4">
-              <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                About Dexta
-              </span>
+              <Eyebrow>About Dexta</Eyebrow>
               <Heading as="h2" size="xl" className="font-normal">
                 Real Estate Built
                 <br />
@@ -28,37 +23,43 @@ export function HomeAbout() {
                 opportunities for individuals, families and investors.
               </Text>
 
-              <Link
-                href="/book-inspection"
-                className="group inline-flex items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-              >
-                <span>More about Dexta</span>
-                <img
-                  src="/images/brand/arrow-up-right.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={22}
-                  height={22}
-                  className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                />
-              </Link>
+              <div className="grid w-full grid-cols-2 gap-6 border-t border-border-subtle pt-6">
+                <div>
+                  <span className="block font-display text-heading-sm font-medium text-text-primary">
+                    Lagos &amp; Ogun
+                  </span>
+                  <span className="mt-0.5 block text-body-sm text-text-secondary">
+                    Prime growth corridors
+                  </span>
+                </div>
+                <div>
+                  <span className="block font-display text-heading-sm font-medium text-text-primary">
+                    Verified Titles
+                  </span>
+                  <span className="mt-0.5 block text-body-sm text-text-secondary">
+                    Transparent documentation
+                  </span>
+                </div>
+              </div>
+
+              <ActionLink href={ROUTES.BOOK_INSPECTION}>More about Dexta</ActionLink>
             </div>
           </Reveal>
 
           <Reveal
             delayMs={120}
-            className="relative aspect-6/5 w-full overflow-hidden bg-surface-muted lg:col-span-7 lg:aspect-auto lg:min-h-140"
+            className="relative aspect-4/5 w-full overflow-hidden bg-surface-muted sm:aspect-square lg:col-span-7 lg:aspect-auto lg:h-140"
           >
             <Image
               src="/images/home/about-image.png"
               alt="Dexta Africa team reviewing property development plans"
               fill
               sizes="(max-width: 1024px) 100vw, 644px"
-              className="object-cover object-bottom"
+              className="object-cover object-[50%_20%]"
             />
           </Reveal>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

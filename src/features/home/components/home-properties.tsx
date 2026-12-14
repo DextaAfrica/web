@@ -3,7 +3,8 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { cn } from "@/lib/cn";
 import { FEATURED_PROPERTIES } from "../data";
 
 export function HomeProperties() {
@@ -24,14 +25,12 @@ export function HomeProperties() {
   };
 
   return (
-    <section id="properties" className="scroll-mt-24 bg-background py-20 md:py-28">
+    <Section id="properties" surface="white" spacing="md" className="scroll-mt-24">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
             <div className="flex flex-col gap-3 sm:gap-4">
-              <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                Explore our properties
-              </span>
+              <Eyebrow>Explore our properties</Eyebrow>
               <Heading as="h2" size="xl" className="font-normal">
                 Find Your Next Opportunity.
               </Heading>
@@ -96,7 +95,10 @@ export function HomeProperties() {
                     alt={property.name}
                     fill
                     sizes="(max-width: 1024px) 100vw, 644px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className={cn(
+                      "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                      property.imageClass ?? "object-center",
+                    )}
                   />
                 </div>
 
@@ -149,6 +151,6 @@ export function HomeProperties() {
           ))}
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

@@ -1,18 +1,18 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { cn } from "@/lib/cn";
+import { ROUTES } from "@/lib/routes";
 import { INSIGHT_ARTICLES } from "../data";
 
 export function HomeInsights() {
   return (
-    <section id="insights" className="scroll-mt-24 bg-background py-20 md:py-28">
+    <Section id="insights" surface="white" spacing="md" className="scroll-mt-24">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
             <div className="flex flex-col gap-4">
-              <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                Insights
-              </span>
+              <Eyebrow>Insights</Eyebrow>
               <Heading as="h2" size="xl" className="font-normal">
                 Make Better Property Decisions.
               </Heading>
@@ -22,20 +22,9 @@ export function HomeInsights() {
               </Text>
             </div>
 
-            <Link
-              href="/book-inspection"
-              className="group inline-flex shrink-0 items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-            >
-              <span>View all insights</span>
-              <img
-                src="/images/brand/arrow-up-right.svg"
-                alt=""
-                aria-hidden="true"
-                width={22}
-                height={22}
-                className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-              />
-            </Link>
+            <ActionLink href={ROUTES.BOOK_INSPECTION} className="shrink-0">
+              View all insights
+            </ActionLink>
           </div>
         </Reveal>
 
@@ -52,12 +41,15 @@ export function HomeInsights() {
                     alt={article.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 421px"
-                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                    className={cn(
+                      "object-cover transition-transform duration-500 group-hover:scale-[1.03]",
+                      article.imageClass ?? "object-center",
+                    )}
                   />
                 </div>
 
                 <div className="flex flex-1 flex-col justify-between gap-4 p-6 sm:p-8">
-                  <div className="flex flex-col gap-4">
+                  <div className="flex flex-col gap-3">
                     <div className="flex items-center gap-2 text-caption font-medium tracking-[1.12px] uppercase">
                       <span className="text-brand-primary">{article.category}</span>
                       <span aria-hidden="true" className="text-text-muted">
@@ -69,9 +61,13 @@ export function HomeInsights() {
                     <Heading as="h3" size="sm" className="font-medium text-text-primary">
                       {article.title}
                     </Heading>
+
+                    <Text variant="small" className="line-clamp-2">
+                      {article.excerpt}
+                    </Text>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 pt-2">
+                  <div className="flex items-center justify-between gap-4 border-t border-border-subtle pt-4">
                     <Text as="span" variant="small">
                       {article.author} &nbsp;·&nbsp; {article.date}
                     </Text>
@@ -90,6 +86,6 @@ export function HomeInsights() {
           ))}
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

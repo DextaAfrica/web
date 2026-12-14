@@ -1,22 +1,17 @@
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
 import { INSPECTION_CONTACT } from "../config";
 import { InspectionForm } from "./inspection-form";
 
 export function InspectionBooking() {
   return (
-    <section
-      id="plan-visit"
-      className="scroll-mt-24 border-b border-border-subtle bg-background py-20 md:py-28"
-    >
+    <Section id="plan-visit" surface="white" spacing="md" className="scroll-mt-24 border-b border-border-subtle">
       <Container>
         <div
           id="inspection-form"
           className="grid scroll-mt-28 grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16"
         >
           <Reveal className="flex flex-col lg:sticky lg:top-28 lg:col-span-5">
-            <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-              Plan your visit
-            </span>
+            <Eyebrow>Plan your visit</Eyebrow>
 
             <Heading as="h2" size="xl" className="mt-4 font-normal">
               Your Next Step Starts Here.
@@ -59,36 +54,10 @@ export function InspectionBooking() {
                     {INSPECTION_CONTACT.phoneDisplay}
                   </a>
                   <div className="mt-2 flex items-center gap-6">
-                    <a
-                      href={INSPECTION_CONTACT.phoneHref}
-                      className="group inline-flex items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-                    >
-                      <span>Call</span>
-                      <img
-                        src="/images/brand/arrow-up-right.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={22}
-                        height={22}
-                        className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </a>
-                    <a
-                      href={INSPECTION_CONTACT.whatsappHref}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group inline-flex items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-                    >
-                      <span>WhatsApp</span>
-                      <img
-                        src="/images/brand/arrow-up-right.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={22}
-                        height={22}
-                        className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </a>
+                    <ActionLink href={INSPECTION_CONTACT.phoneHref}>Call</ActionLink>
+                    <ActionLink href={INSPECTION_CONTACT.whatsappHref} external>
+                      WhatsApp
+                    </ActionLink>
                   </div>
                 </div>
               </div>
@@ -114,20 +83,7 @@ export function InspectionBooking() {
                     {INSPECTION_CONTACT.email}
                   </a>
                   <div className="mt-2">
-                    <a
-                      href={INSPECTION_CONTACT.emailHref}
-                      className="group inline-flex items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
-                    >
-                      <span>Send an email</span>
-                      <img
-                        src="/images/brand/arrow-up-right.svg"
-                        alt=""
-                        aria-hidden="true"
-                        width={22}
-                        height={22}
-                        className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                      />
-                    </a>
+                    <ActionLink href={INSPECTION_CONTACT.emailHref}>Send an email</ActionLink>
                   </div>
                 </div>
               </div>
@@ -139,6 +95,6 @@ export function InspectionBooking() {
           </Reveal>
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

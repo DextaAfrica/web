@@ -1,4 +1,4 @@
-import { Container, Heading, Reveal, Text } from "@/components/ui";
+import { Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
 import { staggerDelay } from "@/lib/motion";
 import { INSPECTION_STEPS } from "../config";
 
@@ -11,7 +11,7 @@ const STEP_ICON_SRC: Record<(typeof INSPECTION_STEPS)[number]["icon"], string> =
 
 export function InspectionSteps() {
   return (
-    <section id="steps" className="scroll-mt-24 bg-background pt-20 md:pt-28">
+    <Section id="steps" surface="white" spacing="md" className="scroll-mt-24 pb-0">
       <Container>
         <Reveal className="flex flex-col gap-3 sm:gap-4">
           <Heading as="h2" size="xl" className="font-normal">
@@ -37,9 +37,7 @@ export function InspectionSteps() {
                 />
 
                 <div className="mt-10 flex flex-col gap-2.5 sm:mt-14 lg:mt-16 lg:gap-3">
-                  <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                    {step.number}
-                  </span>
+                  <Eyebrow>{step.number}</Eyebrow>
                   <Heading as="h3" size="sm" className="font-medium text-text-inverse">
                     {step.title}
                   </Heading>
@@ -52,6 +50,6 @@ export function InspectionSteps() {
           ))}
         </div>
       </Container>
-    </section>
+    </Section>
   );
 }

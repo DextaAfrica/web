@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { buttonVariants, Container, Heading, Text } from "@/components/ui";
+import { buttonVariants, Container, Eyebrow, Heading, Text } from "@/components/ui";
 import { ROUTES } from "@/lib/routes";
 import { HERO_METRICS } from "../data";
 
@@ -22,7 +22,7 @@ export function HomeHero() {
   }, [storyOpen]);
 
   return (
-    <section className="relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-surface-dark pt-12 pb-20 text-text-inverse sm:pt-16 sm:pb-24 lg:min-h-[calc(100dvh-6rem)] lg:pt-20 lg:pb-28">
+    <section className="relative flex items-center overflow-hidden bg-surface-dark py-14 text-text-inverse sm:py-20 lg:min-h-170 lg:py-24">
       {/* Official Figma Africa dot-map asset */}
       <Image
         src="/images/inspection/africa-dot-map.png"
@@ -38,9 +38,7 @@ export function HomeHero() {
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col justify-between lg:col-span-6 lg:py-6">
             <div>
-              <span className="animate-hero-in inline-block text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-                Dexta Africa Real Estate
-              </span>
+              <Eyebrow className="animate-hero-in inline-block">Dexta Africa Real Estate</Eyebrow>
 
               <h1
                 style={{ animationDelay: "80ms" }}
@@ -112,7 +110,7 @@ export function HomeHero() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 622px"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                className="object-cover object-[50%_20%] transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"
