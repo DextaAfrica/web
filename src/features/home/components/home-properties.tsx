@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Container, Heading, Text } from "@/components/ui";
+import { Container, Heading, Reveal, Text } from "@/components/ui";
 import { FEATURED_PROPERTIES } from "../data";
 
 export function HomeProperties() {
@@ -26,116 +26,116 @@ export function HomeProperties() {
   return (
     <section id="properties" className="scroll-mt-20 bg-background pt-20 md:pt-24">
       <Container>
-        <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
-          <div className="flex flex-col gap-3 sm:gap-4">
-            <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
-              Explore our properties
-            </span>
-            <Heading as="h2" size="xl" className="font-normal">
-              Find Your Next Opportunity.
-            </Heading>
-          </div>
+        <Reveal>
+          <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="flex flex-col gap-3 sm:gap-4">
+              <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
+                Explore our properties
+              </span>
+              <Heading as="h2" size="xl" className="font-normal">
+                Find Your Next Opportunity.
+              </Heading>
+            </div>
 
-          <div
-            className="flex items-center gap-3"
-            role="group"
-            aria-label="Property carousel controls"
-          >
-            <button
-              type="button"
-              onClick={handlePrev}
-              aria-label="Previous properties"
-              className="flex size-14 cursor-pointer items-center justify-center bg-surface-muted transition-colors hover:bg-border-subtle"
+            <div
+              className="flex items-center gap-3"
+              role="group"
+              aria-label="Property carousel controls"
             >
-              <img
-                src="/images/home/icon-arrow-left.svg"
-                alt=""
-                aria-hidden="true"
-                width={20}
-                height={20}
-                className="size-5"
-              />
-            </button>
-            <button
-              type="button"
-              onClick={handleNext}
-              aria-label="Next properties"
-              className="flex size-14 cursor-pointer items-center justify-center bg-brand-primary transition-colors hover:bg-brand-primaryHover"
-            >
-              <img
-                src="/images/home/icon-arrow-right.svg"
-                alt=""
-                aria-hidden="true"
-                width={20}
-                height={20}
-                className="size-5"
-              />
-            </button>
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous properties"
+                className="flex size-14 cursor-pointer items-center justify-center bg-surface-muted transition-colors hover:bg-border-subtle"
+              >
+                <img
+                  src="/images/home/icon-arrow-left.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  className="size-5"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next properties"
+                className="flex size-14 cursor-pointer items-center justify-center bg-brand-primary transition-colors hover:bg-brand-primaryHover"
+              >
+                <img
+                  src="/images/home/icon-arrow-right.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  className="size-5"
+                />
+              </button>
+            </div>
           </div>
-        </div>
+        </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-2">
-          {visibleProperties.map((property) => (
-            <Link
-              key={property.id}
-              href={property.href}
-              className="group flex flex-col overflow-hidden"
-            >
-              <div className="relative aspect-4/3 w-full overflow-hidden bg-surface-muted">
-                <Image
-                  src={property.image}
-                  alt={property.name}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 644px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
-                />
-              </div>
+          {visibleProperties.map((property, idx) => (
+            <Reveal key={`${property.id}-${startIndex}`} delayMs={idx * 90}>
+              <Link href={property.href} className="group flex flex-col overflow-hidden">
+                <div className="relative aspect-4/3 w-full overflow-hidden bg-surface-muted">
+                  <Image
+                    src={property.image}
+                    alt={property.name}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 644px"
+                    className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
+                  />
+                </div>
 
-              <div className="flex flex-col gap-4 bg-surface-muted p-6 sm:p-8">
-                <span className="text-caption font-medium tracking-[1.12px] text-text-secondary uppercase">
-                  {property.category}
-                </span>
+                <div className="flex flex-col gap-4 bg-surface-muted p-6 sm:p-8">
+                  <span className="text-caption font-medium tracking-[1.12px] text-text-secondary uppercase">
+                    {property.category}
+                  </span>
 
-                <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-                  <div className="flex flex-col gap-1.5">
-                    <Heading
-                      as="h3"
-                      size="md"
-                      className="text-2xl font-medium tracking-[0.02em] text-text-primary"
-                    >
-                      {property.name}
-                    </Heading>
-                    <Text as="span" variant="small">
-                      {property.location}
-                    </Text>
-                  </div>
-
-                  <div className="flex items-center justify-between gap-6 sm:justify-end sm:gap-8">
-                    <div className="flex flex-col sm:items-end sm:text-right">
-                      <span className="text-[13px] leading-[18px] text-text-secondary">
-                        Starting from
-                      </span>
-                      <span className="font-display text-2xl font-medium tracking-[0.02em] text-text-primary">
-                        {property.price}
-                      </span>
+                  <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+                    <div className="flex flex-col gap-1.5">
+                      <Heading
+                        as="h3"
+                        size="md"
+                        className="text-2xl font-medium tracking-[0.02em] text-text-primary"
+                      >
+                        {property.name}
+                      </Heading>
+                      <Text as="span" variant="small">
+                        {property.location}
+                      </Text>
                     </div>
 
-                    <span
-                      aria-hidden="true"
-                      className="flex size-12 shrink-0 items-center justify-center rounded-full border border-border-strong transition-colors group-hover:border-brand-primary"
-                    >
-                      <img
-                        src="/images/home/arrow-circle.svg"
-                        alt=""
-                        width={24}
-                        height={24}
-                        className="size-6"
-                      />
-                    </span>
+                    <div className="flex items-center justify-between gap-6 sm:justify-end sm:gap-8">
+                      <div className="flex flex-col sm:items-end sm:text-right">
+                        <span className="text-[13px] leading-[18px] text-text-secondary">
+                          Starting from
+                        </span>
+                        <span className="font-display text-2xl font-medium tracking-[0.02em] text-text-primary">
+                          {property.price}
+                        </span>
+                      </div>
+
+                      <span
+                        aria-hidden="true"
+                        className="flex size-12 shrink-0 items-center justify-center rounded-full border border-border-strong transition-colors group-hover:border-brand-primary"
+                      >
+                        <img
+                          src="/images/home/arrow-circle.svg"
+                          alt=""
+                          width={24}
+                          height={24}
+                          className="size-6"
+                        />
+                      </span>
+                    </div>
                   </div>
                 </div>
-              </div>
-            </Link>
+              </Link>
+            </Reveal>
           ))}
         </div>
       </Container>

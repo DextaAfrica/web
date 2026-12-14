@@ -19,7 +19,7 @@ export function InspectionBooking() {
               Your Next Step Starts Here.
             </Heading>
 
-            <Text variant="lead" className="mt-6 max-w-[416px]">
+            <Text variant="lead" className="mt-6 max-w-104">
               Choose a development you&apos;d like to explore, and let our team help arrange a
               convenient time to visit.
             </Text>
@@ -28,7 +28,7 @@ export function InspectionBooking() {
               <Heading as="h3" size="sm" className="font-medium">
                 What Happens Next
               </Heading>
-              <Text variant="body" className="max-w-[416px]">
+              <Text variant="body" className="max-w-104">
                 Our team will review your request and contact you to confirm your inspection date
                 and time.
               </Text>
@@ -67,7 +67,7 @@ export function InspectionBooking() {
                         aria-hidden="true"
                         width={22}
                         height={22}
-                        className="size-[22px]"
+                        className="size-5.5"
                       />
                     </a>
                     <a
@@ -83,7 +83,7 @@ export function InspectionBooking() {
                         aria-hidden="true"
                         width={22}
                         height={22}
-                        className="size-[22px]"
+                        className="size-5.5"
                       />
                     </a>
                   </div>
@@ -122,7 +122,7 @@ export function InspectionBooking() {
                         aria-hidden="true"
                         width={22}
                         height={22}
-                        className="size-[22px]"
+                        className="size-5.5"
                       />
                     </a>
                   </div>

@@ -20,8 +20,8 @@ export const buttonVariants = createVariants({
     },
     size: {
       sm: "h-11 px-6 text-body-sm",
-      md: "h-[52px] px-7 text-body-md",
-      lg: "h-[52px] px-7 text-body-md",
+      md: "h-13 px-7 text-body-md",
+      lg: "h-13 px-7 text-body-md",
     },
     fullWidth: {
       true: "w-full",

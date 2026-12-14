@@ -8,7 +8,7 @@ export function DextaLogo({
   className?: string | undefined;
   size?: "sm" | "md" | undefined;
 }) {
-  const dims = size === "md" ? "h-[29px] w-[144px]" : "h-[22px] w-[112px]";
+  const dims = size === "md" ? "h-7.25 w-36" : "h-5.5 w-28";
 
   return (
     <span className={cn("relative inline-block overflow-hidden select-none", dims, className)}>

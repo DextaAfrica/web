@@ -30,20 +30,23 @@ export function HomeHero() {
         width={506}
         height={463}
         priority
-        className="pointer-events-none absolute top-4 left-12 h-70 w-auto object-contain opacity-[0.07] select-none sm:h-95 lg:left-35 lg:h-[463px]"
+        className="pointer-events-none absolute top-4 left-12 h-70 w-auto object-contain opacity-[0.07] select-none sm:h-95 lg:left-35 lg:h-115.75"
       />
 
       <Container className="relative z-10">
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="flex flex-col justify-between lg:col-span-6 lg:pt-14">
             <div>
-              <h1 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none font-medium tracking-[-0.015em] text-text-inverse">
+              <h1 className="animate-hero-in font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none font-medium tracking-[-0.015em] text-text-inverse">
                 Live. Invest.
                 <br />
                 Build a Legacy.
               </h1>
 
-              <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-11 sm:gap-5">
+              <div
+                style={{ animationDelay: "120ms" }}
+                className="animate-hero-in mt-8 flex flex-wrap items-center gap-4 sm:mt-11 sm:gap-5"
+              >
                 <Link
                   href={{ pathname: "/", hash: "properties" }}
                   className={buttonVariants({ variant: "primary", size: "md" })}
@@ -59,7 +62,10 @@ export function HomeHero() {
               </div>
             </div>
 
-            <div className="mt-12 grid grid-cols-3 sm:max-w-[531px] lg:mt-16">
+            <div
+              style={{ animationDelay: "220ms" }}
+              className="animate-hero-in mt-12 grid grid-cols-3 sm:max-w-132.75 lg:mt-16"
+            >
               {HERO_METRICS.map((metric) => (
                 <div
                   key={metric.label}
@@ -68,7 +74,7 @@ export function HomeHero() {
                   <span className="font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.01em] text-text-inverse">
                     {metric.value}
                   </span>
-                  <span className="text-caption leading-[22px] text-text-onDarkMuted sm:text-body-sm">
+                  <span className="text-caption leading-5.5 text-text-onDarkMuted sm:text-body-sm">
                     {metric.label}
                   </span>
                 </div>
@@ -76,12 +82,12 @@ export function HomeHero() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
+          <div style={{ animationDelay: "180ms" }} className="animate-hero-in lg:col-span-6">
             <button
               type="button"
               onClick={() => setStoryOpen(true)}
               aria-label="Watch the Dexta story"
-              className="group relative block h-80 w-full cursor-pointer overflow-hidden bg-surface-cardDark text-left sm:h-110 lg:h-[588px]"
+              className="group relative block h-80 w-full cursor-pointer overflow-hidden bg-surface-cardDark text-left sm:h-110 lg:h-147"
             >
               <Image
                 src="/images/home/hero-video-poster.png"
@@ -105,7 +111,7 @@ export function HomeHero() {
                   alt=""
                   width={26}
                   height={28}
-                  className="h-6 w-6 sm:h-7 sm:w-[26px]"
+                  className="size-6 sm:h-7 sm:w-6.5"
                 />
               </span>
 

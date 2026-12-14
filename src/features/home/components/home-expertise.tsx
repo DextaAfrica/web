@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Container, Heading, Text } from "@/components/ui";
+import { Container, Heading, Reveal, Text } from "@/components/ui";
 import { EXPERTISE_ITEMS } from "../data";
 
 export function HomeExpertise() {
@@ -8,7 +8,7 @@ export function HomeExpertise() {
     <section className="bg-surface-dark py-20 text-text-inverse md:py-28 lg:py-32">
       <Container>
         <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-16">
-          <div className="flex flex-col justify-between gap-10 lg:col-span-5">
+          <Reveal className="flex flex-col justify-between gap-10 lg:col-span-5">
             <div className="flex flex-col gap-6">
               <div className="flex flex-col gap-4">
                 <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
@@ -36,13 +36,14 @@ export function HomeExpertise() {
                 className="object-cover object-bottom"
               />
             </div>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 gap-x-6 gap-y-12 sm:grid-cols-2 lg:col-span-7 lg:gap-y-20">
-            {EXPERTISE_ITEMS.map((item) => (
-              <div
+            {EXPERTISE_ITEMS.map((item, idx) => (
+              <Reveal
                 key={item.title}
-                className="flex flex-col items-start border-t border-border-dark pt-8"
+                delayMs={idx * 80}
+                className="group flex flex-col items-start border-t border-border-dark pt-8 transition-colors duration-300 hover:border-brand-primary/60"
               >
                 <img
                   src={item.icon}
@@ -72,10 +73,10 @@ export function HomeExpertise() {
                     aria-hidden="true"
                     width={22}
                     height={22}
-                    className="size-5.5"
+                    className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                   />
                 </Link>
-              </div>
+              </Reveal>
             ))}
           </div>
         </div>

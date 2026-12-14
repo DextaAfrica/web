@@ -27,9 +27,9 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 bg-surface-dark/95 text-text-inverse backdrop-blur-md">
+    <header className="sticky top-0 z-40 border-b border-white/10 bg-surface-dark/95 text-text-inverse backdrop-blur-md">
       <Container>
-        <div className="flex h-20 items-center justify-between gap-6 lg:h-28">
+        <div className="flex h-20 items-center justify-between gap-6 lg:h-24">
           <Link href="/" className="text-text-inverse">
             <DextaLogo size="sm" />
           </Link>
