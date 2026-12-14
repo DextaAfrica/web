@@ -2,6 +2,7 @@
 
 import { useActionState, useState } from "react";
 import { Button, Field, Heading, Input, Select, Text, Textarea } from "@/components/ui";
+import { formatDate } from "@/lib/format";
 import { submitInspectionAction } from "../actions";
 import { INSPECTION_ATTENDEE_COUNTS, INSPECTION_PROJECTS, INSPECTION_TIME_SLOTS } from "../config";
 
@@ -18,9 +19,9 @@ export function InspectionForm() {
       <div className="bg-surface-muted p-6 sm:p-10 lg:p-12">
         <div
           role="status"
-          className="flex flex-col items-start gap-4 border border-border-subtle bg-surface p-6 sm:p-8"
+          className="animate-hero-in flex flex-col items-start gap-6 border border-border-subtle bg-surface p-6 sm:p-8"
         >
-          <span className="inline-flex size-10 items-center justify-center bg-status-success/10 text-status-success">
+          <span className="inline-flex size-11 items-center justify-center bg-status-success/10 text-status-success">
             <svg
               aria-hidden="true"
               viewBox="0 0 24 24"
@@ -39,17 +40,39 @@ export function InspectionForm() {
             <Heading as="h3" size="sm" className="font-medium">
               Inspection Request Confirmed
             </Heading>
-            <Text variant="body">
-              Thank you for scheduling with Dexta Africa. Your reference code is{" "}
-              <strong className="font-mono text-text-primary">{state.data.referenceId}</strong>. Our
-              team will contact you shortly to confirm your inspection date and time.
-            </Text>
+            <Text variant="body">Our team will contact you shortly to finalize your visit.</Text>
           </div>
+
+          <dl className="grid w-full grid-cols-1 gap-4 border-t border-b border-border-subtle py-4 sm:grid-cols-2">
+            <div>
+              <dt className="text-caption font-medium text-text-muted uppercase">Reference</dt>
+              <dd className="mt-1 font-mono text-body-sm font-medium text-text-primary">
+                {state.data.referenceId}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-caption font-medium text-text-muted uppercase">Project</dt>
+              <dd className="mt-1 text-body-sm font-medium text-text-primary">
+                {state.data.projectLabel}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-caption font-medium text-text-muted uppercase">Date</dt>
+              <dd className="mt-1 text-body-sm font-medium text-text-primary">
+                {formatDate(state.data.preferredDate)}
+              </dd>
+            </div>
+            <div>
+              <dt className="text-caption font-medium text-text-muted uppercase">Time</dt>
+              <dd className="mt-1 text-body-sm font-medium text-text-primary">
+                {state.data.preferredTimeLabel}
+              </dd>
+            </div>
+          </dl>
 
           <Button
             variant="outline"
             size="sm"
-            className="mt-2"
             onClick={() => {
               setDismissedSuccess(true);
               setFormKey((k) => k + 1);

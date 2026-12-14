@@ -5,7 +5,7 @@ import { INSIGHT_ARTICLES } from "../data";
 
 export function HomeInsights() {
   return (
-    <section id="insights" className="scroll-mt-20 bg-background pt-20 md:pt-24">
+    <section id="insights" className="scroll-mt-24 bg-background py-20 md:py-28">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -24,7 +24,7 @@ export function HomeInsights() {
 
             <Link
               href="/book-inspection"
-              className="inline-flex shrink-0 items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
+              className="group inline-flex shrink-0 items-center gap-0.5 text-body-md font-medium text-brand-primary hover:underline"
             >
               <span>View all insights</span>
               <img
@@ -33,7 +33,7 @@ export function HomeInsights() {
                 aria-hidden="true"
                 width={22}
                 height={22}
-                className="size-5.5"
+                className="size-5.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
               />
             </Link>
           </div>
@@ -44,7 +44,7 @@ export function HomeInsights() {
             <Reveal key={article.id} delayMs={idx * 90} className="flex">
               <Link
                 href={article.href}
-                className="group flex flex-1 flex-col bg-surface-muted transition-transform duration-300 hover:-translate-y-1"
+                className="group flex flex-1 flex-col border border-transparent bg-surface-muted transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle"
               >
                 <div className="relative h-64 w-full overflow-hidden bg-surface-subtle sm:h-79">
                   <Image

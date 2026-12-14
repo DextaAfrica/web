@@ -10,8 +10,9 @@ import {
 import { cn } from "@/lib/cn";
 
 const CONTROL_BASE = [
-  "w-full rounded-none border border-transparent bg-surface px-4 text-body-md text-text-primary",
+  "w-full rounded-none border border-border-subtle bg-surface px-4 text-body-md text-text-primary",
   "placeholder:text-text-muted transition-colors duration-150",
+  "hover:border-border-strong",
   "focus-visible:border-2 focus-visible:border-text-primary focus-visible:outline-none",
   "disabled:cursor-not-allowed disabled:bg-surface-muted disabled:opacity-60",
   "aria-invalid:border aria-invalid:border-status-danger",

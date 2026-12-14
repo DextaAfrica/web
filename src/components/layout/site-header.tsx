@@ -3,18 +3,22 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { buttonVariants, Container } from "@/components/ui";
+import { useScrolled } from "@/hooks/use-scrolled";
+import { cn } from "@/lib/cn";
+import { ROUTES } from "@/lib/routes";
 import { DextaLogo } from "./dexta-logo";
 
 const NAV_LINKS = [
-  { label: "Properties", href: { pathname: "/", hash: "properties" } },
-  { label: "About us", href: { pathname: "/", hash: "about" } },
-  { label: "Insights", href: { pathname: "/", hash: "insights" } },
-  { label: "Contact us", href: "/book-inspection" },
+  { label: "Properties", href: ROUTES.PROPERTIES },
+  { label: "About us", href: ROUTES.ABOUT },
+  { label: "Insights", href: ROUTES.INSIGHTS },
+  { label: "Contact us", href: ROUTES.BOOK_INSPECTION },
 ] as const;
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
+  const scrolled = useScrolled(16);
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -27,10 +31,17 @@ export function SiteHeader() {
   }, [menuOpen]);
 
   return (
-    <header className="sticky top-0 z-40 border-b border-white/10 bg-surface-dark/95 text-text-inverse backdrop-blur-md">
+    <header
+      className={cn(
+        "sticky top-0 z-40 text-text-inverse transition-all duration-200",
+        scrolled
+          ? "border-b border-white/10 bg-surface-dark/95 shadow-md backdrop-blur-md"
+          : "border-b border-transparent bg-surface-dark",
+      )}
+    >
       <Container>
         <div className="flex h-20 items-center justify-between gap-6 lg:h-24">
-          <Link href="/" className="text-text-inverse">
+          <Link href={ROUTES.HOME} className="text-text-inverse">
             <DextaLogo size="sm" />
           </Link>
 
@@ -48,7 +59,7 @@ export function SiteHeader() {
             </nav>
 
             <Link
-              href="/book-inspection"
+              href={ROUTES.BOOK_INSPECTION}
               className={buttonVariants({
                 variant: "primary",
                 size: "md",
@@ -123,7 +134,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href="/book-inspection"
+            href={ROUTES.BOOK_INSPECTION}
             onClick={() => setMenuOpen(false)}
             className={buttonVariants({
               variant: "primary",

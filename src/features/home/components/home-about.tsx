@@ -4,9 +4,12 @@ import { Container, Heading, Reveal, Text } from "@/components/ui";
 
 export function HomeAbout() {
   return (
-    <section id="about" className="scroll-mt-20 bg-background py-20 md:py-28 lg:py-32">
+    <section
+      id="about"
+      className="scroll-mt-24 border-t border-border-subtle bg-background py-20 md:py-28 lg:py-32"
+    >
       <Container>
-        <div className="grid grid-cols-1 items-stretch gap-10 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-16">
           <Reveal className="flex flex-col justify-between gap-10 lg:col-span-5">
             <div className="flex flex-col gap-4">
               <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">

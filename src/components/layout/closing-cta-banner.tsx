@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants, Container, Heading, Text } from "@/components/ui";
+import { ROUTES } from "@/lib/routes";
 
 export function ClosingCtaBanner() {
   return (
@@ -48,7 +49,7 @@ export function ClosingCtaBanner() {
 
             <div className="mt-8 flex w-full flex-col items-stretch justify-center gap-3 sm:mt-12 sm:w-auto sm:flex-row sm:items-center">
               <Link
-                href="/book-inspection"
+                href={ROUTES.BOOK_INSPECTION}
                 className={buttonVariants({
                   variant: "primary",
                   size: "md",
@@ -58,7 +59,7 @@ export function ClosingCtaBanner() {
                 Book an Inspection
               </Link>
               <Link
-                href={{ pathname: "/", hash: "properties" }}
+                href={ROUTES.PROPERTIES}
                 className={buttonVariants({
                   variant: "outlineDark",
                   size: "md",

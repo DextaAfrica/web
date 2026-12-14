@@ -14,7 +14,7 @@ export function HomeTestimonials() {
   const handleNext = () => setIndex((prev) => (prev + 1) % total);
 
   return (
-    <section className="bg-background pt-20 md:pt-28 lg:pt-32">
+    <section className="bg-background py-20 md:py-28">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
@@ -70,41 +70,47 @@ export function HomeTestimonials() {
                 </div>
               </div>
 
-              <div
-                className="flex items-center gap-3"
-                role="group"
-                aria-label="Testimonial controls"
-              >
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous testimonial"
-                  className="flex size-14 cursor-pointer items-center justify-center bg-surface transition-colors hover:bg-border-subtle"
+              <div className="flex items-center gap-4">
+                <span className="font-mono text-caption text-text-muted tabular-nums">
+                  {String((index % total) + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}
+                </span>
+
+                <div
+                  className="flex items-center gap-3"
+                  role="group"
+                  aria-label="Testimonial controls"
                 >
-                  <img
-                    src="/images/home/icon-arrow-left.svg"
-                    alt=""
-                    aria-hidden="true"
-                    width={20}
-                    height={20}
-                    className="size-5"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next testimonial"
-                  className="flex size-14 cursor-pointer items-center justify-center bg-surface transition-colors hover:bg-border-subtle"
-                >
-                  <img
-                    src="/images/home/icon-arrow-right-dark.svg"
-                    alt=""
-                    aria-hidden="true"
-                    width={20}
-                    height={20}
-                    className="size-5"
-                  />
-                </button>
+                  <button
+                    type="button"
+                    onClick={handlePrev}
+                    aria-label="Previous testimonial"
+                    className="flex size-14 cursor-pointer items-center justify-center bg-surface transition-colors hover:bg-border-subtle"
+                  >
+                    <img
+                      src="/images/home/icon-arrow-left.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width={20}
+                      height={20}
+                      className="size-5"
+                    />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleNext}
+                    aria-label="Next testimonial"
+                    className="flex size-14 cursor-pointer items-center justify-center bg-surface transition-colors hover:bg-border-subtle"
+                  >
+                    <img
+                      src="/images/home/icon-arrow-right-dark.svg"
+                      alt=""
+                      aria-hidden="true"
+                      width={20}
+                      height={20}
+                      className="size-5"
+                    />
+                  </button>
+                </div>
               </div>
             </div>
           </div>

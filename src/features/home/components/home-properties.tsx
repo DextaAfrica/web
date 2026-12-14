@@ -24,7 +24,7 @@ export function HomeProperties() {
   };
 
   return (
-    <section id="properties" className="scroll-mt-20 bg-background pt-20 md:pt-24">
+    <section id="properties" className="scroll-mt-24 bg-background py-20 md:py-28">
       <Container>
         <Reveal>
           <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
@@ -37,41 +37,48 @@ export function HomeProperties() {
               </Heading>
             </div>
 
-            <div
-              className="flex items-center gap-3"
-              role="group"
-              aria-label="Property carousel controls"
-            >
-              <button
-                type="button"
-                onClick={handlePrev}
-                aria-label="Previous properties"
-                className="flex size-14 cursor-pointer items-center justify-center bg-surface-muted transition-colors hover:bg-border-subtle"
+            <div className="flex items-center gap-4">
+              <span className="font-mono text-caption text-text-muted tabular-nums">
+                {String((startIndex % total) + 1).padStart(2, "0")} /{" "}
+                {String(total).padStart(2, "0")}
+              </span>
+
+              <div
+                className="flex items-center gap-3"
+                role="group"
+                aria-label="Property carousel controls"
               >
-                <img
-                  src="/images/home/icon-arrow-left.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={20}
-                  height={20}
-                  className="size-5"
-                />
-              </button>
-              <button
-                type="button"
-                onClick={handleNext}
-                aria-label="Next properties"
-                className="flex size-14 cursor-pointer items-center justify-center bg-brand-primary transition-colors hover:bg-brand-primaryHover"
-              >
-                <img
-                  src="/images/home/icon-arrow-right.svg"
-                  alt=""
-                  aria-hidden="true"
-                  width={20}
-                  height={20}
-                  className="size-5"
-                />
-              </button>
+                <button
+                  type="button"
+                  onClick={handlePrev}
+                  aria-label="Previous properties"
+                  className="flex size-14 cursor-pointer items-center justify-center bg-surface-muted transition-colors hover:bg-border-subtle"
+                >
+                  <img
+                    src="/images/home/icon-arrow-left.svg"
+                    alt=""
+                    aria-hidden="true"
+                    width={20}
+                    height={20}
+                    className="size-5"
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={handleNext}
+                  aria-label="Next properties"
+                  className="flex size-14 cursor-pointer items-center justify-center bg-brand-primary transition-colors hover:bg-brand-primaryHover"
+                >
+                  <img
+                    src="/images/home/icon-arrow-right.svg"
+                    alt=""
+                    aria-hidden="true"
+                    width={20}
+                    height={20}
+                    className="size-5"
+                  />
+                </button>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -79,7 +86,10 @@ export function HomeProperties() {
         <div className="mt-10 grid grid-cols-1 gap-6 lg:mt-14 lg:grid-cols-2">
           {visibleProperties.map((property, idx) => (
             <Reveal key={`${property.id}-${startIndex}`} delayMs={idx * 90}>
-              <Link href={property.href} className="group flex flex-col overflow-hidden">
+              <Link
+                href={property.href}
+                className="group flex flex-col overflow-hidden border border-transparent transition-colors duration-300 hover:border-border-subtle"
+              >
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-surface-muted">
                   <Image
                     src={property.image}
@@ -128,7 +138,7 @@ export function HomeProperties() {
                           alt=""
                           width={24}
                           height={24}
-                          className="size-6"
+                          className="size-6 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                         />
                       </span>
                     </div>

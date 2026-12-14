@@ -28,16 +28,16 @@ function PressLogo({ outlet }: { outlet: (typeof PRESS_OUTLETS)[number] }) {
 
 export function HomePress() {
   return (
-    <section className="bg-background pt-20 md:pt-28 lg:pt-30">
+    <section className="border-y border-border-subtle bg-background py-12 sm:py-14">
       <Container>
         <Reveal>
-          <div className="flex flex-col items-center gap-8 sm:gap-10">
+          <div className="flex flex-col items-center gap-7 sm:gap-9">
             <span className="text-caption font-medium tracking-[1.12px] text-text-secondary uppercase">
               As featured in
             </span>
 
             {/* TV-style seamless infinite horizontal marquee */}
-            <div className="marquee-mask w-full overflow-hidden py-2">
+            <div className="marquee-mask w-full overflow-hidden py-1">
               <div className="animate-marquee flex w-max items-center hover:[animation-play-state:paused]">
                 <div className="flex items-center">
                   {PRESS_OUTLETS.map((outlet) => (

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Text } from "@/components/ui";
+import { ROUTES } from "@/lib/routes";
 import { DextaLogo } from "./dexta-logo";
 
 const FOLLOW_LINKS = [
@@ -11,18 +12,18 @@ const FOLLOW_LINKS = [
 ] as const;
 
 const COMPANY_LINKS = [
-  { label: "Home", href: "/" },
-  { label: "Our Projects", href: { pathname: "/", hash: "properties" } },
-  { label: "About Dexta", href: { pathname: "/", hash: "about" } },
-  { label: "Insights", href: { pathname: "/", hash: "insights" } },
-  { label: "Contact", href: "/book-inspection" },
+  { label: "Home", href: ROUTES.HOME },
+  { label: "Our Projects", href: ROUTES.PROPERTIES },
+  { label: "About Dexta", href: ROUTES.ABOUT },
+  { label: "Insights", href: ROUTES.INSIGHTS },
+  { label: "Contact", href: ROUTES.BOOK_INSPECTION },
 ] as const;
 
 const GET_STARTED_LINKS = [
-  { label: "Book an Inspection", href: "/book-inspection" },
-  { label: "Speak to an Advisor", href: { pathname: "/book-inspection", hash: "plan-visit" } },
-  { label: "Explore Properties", href: { pathname: "/", hash: "properties" } },
-  { label: "Disclosure", href: { pathname: "/", hash: "faq" } },
+  { label: "Book an Inspection", href: ROUTES.BOOK_INSPECTION },
+  { label: "Speak to an Advisor", href: ROUTES.PLAN_VISIT },
+  { label: "Explore Properties", href: ROUTES.PROPERTIES },
+  { label: "Disclosure", href: ROUTES.FAQ },
 ] as const;
 
 export function SiteFooter() {
