@@ -12,17 +12,17 @@ const FOLLOW_LINKS = [
 
 const COMPANY_LINKS = [
   { label: "Home", href: "/" },
-  { label: "Our Projects", href: { pathname: "/book-inspection", hash: "steps" } },
-  { label: "About Dexta", href: { pathname: "/book-inspection", hash: "plan-visit" } },
-  { label: "Insights", href: { pathname: "/book-inspection", hash: "steps" } },
-  { label: "Contact", href: { pathname: "/book-inspection", hash: "inspection-form" } },
+  { label: "Our Projects", href: { pathname: "/", hash: "properties" } },
+  { label: "About Dexta", href: { pathname: "/", hash: "about" } },
+  { label: "Insights", href: { pathname: "/", hash: "insights" } },
+  { label: "Contact", href: "/book-inspection" },
 ] as const;
 
 const GET_STARTED_LINKS = [
-  { label: "Book an Inspection", href: { pathname: "/book-inspection", hash: "inspection-form" } },
+  { label: "Book an Inspection", href: "/book-inspection" },
   { label: "Speak to an Advisor", href: { pathname: "/book-inspection", hash: "plan-visit" } },
-  { label: "Explore Properties", href: { pathname: "/book-inspection", hash: "steps" } },
-  { label: "Disclosure", href: "/book-inspection" },
+  { label: "Explore Properties", href: { pathname: "/", hash: "properties" } },
+  { label: "Disclosure", href: { pathname: "/", hash: "faq" } },
 ] as const;
 
 export function SiteFooter() {
@@ -37,38 +37,38 @@ export function SiteFooter() {
               <span className="text-caption font-bold tracking-[1.12px] text-text-onDarkMuted uppercase">
                 Head Office Address
               </span>
-              <address className="max-w-[282px] text-body-md leading-[26px] text-text-onDarkMuted not-italic">
+              <address className="max-w-70.5 text-body-md leading-6.5 text-text-onDarkMuted not-italic">
                 Space 6a, Block 28, Road 14, Garba Mohammed Lawal Ave, Lekki Peninsula II, Ajah,
                 Lagos, Nigeria.
               </address>
             </div>
 
             <div className="mt-10 flex items-center gap-1.5" aria-label="Regulatory registrations">
-              <div className="flex h-[34px] w-[72px] items-center justify-center bg-white px-1 py-1.5">
+              <div className="flex h-8.5 w-18 items-center justify-center bg-white px-1 py-1.5">
                 <Image
                   src="/images/brand/regulator-1.png"
                   alt="LASRERA"
                   width={56}
                   height={22}
-                  className="h-[22px] w-[56px] object-contain"
+                  className="h-5.5 w-14 object-contain"
                 />
               </div>
-              <div className="flex h-[34px] w-[40px] items-center justify-center bg-white px-1 py-1.5">
+              <div className="flex h-8.5 w-10 items-center justify-center bg-white px-1 py-1.5">
                 <Image
                   src="/images/brand/regulator-2.png"
                   alt="SCUML"
                   width={32}
                   height={24}
-                  className="h-[24px] w-[32px] object-contain"
+                  className="h-6 w-8 object-contain"
                 />
               </div>
-              <div className="flex h-[34px] w-[55px] items-center justify-center bg-white px-1 py-1.5">
+              <div className="flex h-8.5 w-13.75 items-center justify-center bg-white px-1 py-1.5">
                 <Image
                   src="/images/brand/regulator-3.png"
                   alt="CAC"
                   width={46}
                   height={16}
-                  className="h-[16px] w-[46px] object-contain"
+                  className="h-4 w-11.5 object-contain"
                 />
               </div>
             </div>

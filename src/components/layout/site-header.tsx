@@ -6,10 +6,10 @@ import { buttonVariants, Container } from "@/components/ui";
 import { DextaLogo } from "./dexta-logo";
 
 const NAV_LINKS = [
-  { label: "Properties", href: { pathname: "/book-inspection", hash: "steps" } },
-  { label: "About us", href: { pathname: "/book-inspection", hash: "plan-visit" } },
-  { label: "Insights", href: { pathname: "/book-inspection", hash: "steps" } },
-  { label: "Contact us", href: { pathname: "/book-inspection", hash: "inspection-form" } },
+  { label: "Properties", href: { pathname: "/", hash: "properties" } },
+  { label: "About us", href: { pathname: "/", hash: "about" } },
+  { label: "Insights", href: { pathname: "/", hash: "insights" } },
+  { label: "Contact us", href: "/book-inspection" },
 ] as const;
 
 export function SiteHeader() {
@@ -48,7 +48,7 @@ export function SiteHeader() {
             </nav>
 
             <Link
-              href={{ pathname: "/book-inspection", hash: "inspection-form" }}
+              href="/book-inspection"
               className={buttonVariants({
                 variant: "primary",
                 size: "md",
@@ -123,7 +123,7 @@ export function SiteHeader() {
             </Link>
           ))}
           <Link
-            href={{ pathname: "/book-inspection", hash: "inspection-form" }}
+            href="/book-inspection"
             onClick={() => setMenuOpen(false)}
             className={buttonVariants({
               variant: "primary",

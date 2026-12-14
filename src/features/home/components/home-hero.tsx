@@ -1,0 +1,183 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import Link from "next/link";
+import { buttonVariants, Container, Heading, Text } from "@/components/ui";
+import { HERO_METRICS } from "../data";
+
+export function HomeHero() {
+  const [storyOpen, setStoryOpen] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (storyOpen && !dialog.open) {
+      dialog.showModal();
+    } else if (!storyOpen && dialog.open) {
+      dialog.close();
+    }
+  }, [storyOpen]);
+
+  return (
+    <section className="relative overflow-hidden bg-surface-dark pt-10 pb-16 text-text-inverse sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-28">
+      {/* Official Figma Africa dot-map asset */}
+      <Image
+        src="/images/inspection/africa-dot-map.png"
+        alt=""
+        aria-hidden="true"
+        width={506}
+        height={463}
+        priority
+        className="pointer-events-none absolute top-4 left-12 h-70 w-auto object-contain opacity-[0.07] select-none sm:h-95 lg:left-35 lg:h-[463px]"
+      />
+
+      <Container className="relative z-10">
+        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="flex flex-col justify-between lg:col-span-6 lg:pt-14">
+            <div>
+              <h1 className="font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none font-medium tracking-[-0.015em] text-text-inverse">
+                Live. Invest.
+                <br />
+                Build a Legacy.
+              </h1>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4 sm:mt-11 sm:gap-5">
+                <Link
+                  href={{ pathname: "/", hash: "properties" }}
+                  className={buttonVariants({ variant: "primary", size: "md" })}
+                >
+                  View Our Projects
+                </Link>
+                <Link
+                  href="/book-inspection"
+                  className="text-body-md font-medium text-text-inverse transition-opacity hover:opacity-75"
+                >
+                  Or Contact Sales
+                </Link>
+              </div>
+            </div>
+
+            <div className="mt-12 grid grid-cols-3 sm:max-w-[531px] lg:mt-16">
+              {HERO_METRICS.map((metric) => (
+                <div
+                  key={metric.label}
+                  className={`flex flex-col gap-2 px-4 py-6 sm:px-7 sm:py-8 ${metric.surfaceClass}`}
+                >
+                  <span className="font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.01em] text-text-inverse">
+                    {metric.value}
+                  </span>
+                  <span className="text-caption leading-[22px] text-text-onDarkMuted sm:text-body-sm">
+                    {metric.label}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-6">
+            <button
+              type="button"
+              onClick={() => setStoryOpen(true)}
+              aria-label="Watch the Dexta story"
+              className="group relative block h-80 w-full cursor-pointer overflow-hidden bg-surface-cardDark text-left sm:h-110 lg:h-[588px]"
+            >
+              <Image
+                src="/images/home/hero-video-poster.png"
+                alt="Dexta Africa story video preview"
+                fill
+                priority
+                sizes="(max-width: 1024px) 100vw, 622px"
+                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[#0b0b0b]/55"
+              />
+
+              <span
+                aria-hidden="true"
+                className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-white pl-1 transition-transform duration-200 group-hover:scale-105 sm:size-20"
+              >
+                <img
+                  src="/images/home/icon-play.svg"
+                  alt=""
+                  width={26}
+                  height={28}
+                  className="h-6 w-6 sm:h-7 sm:w-[26px]"
+                />
+              </span>
+
+              <span className="absolute bottom-6 left-6 flex items-center gap-2.5 sm:bottom-8 sm:left-8">
+                <span aria-hidden="true" className="size-1.5 bg-brand-primary" />
+                <span className="text-body-sm text-text-inverse">Watch the Dexta story</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </Container>
+
+      <dialog
+        ref={dialogRef}
+        aria-label="The Dexta Africa Story"
+        onClose={() => setStoryOpen(false)}
+        onClick={(e) => {
+          if (e.target === dialogRef.current) setStoryOpen(false);
+        }}
+        className="m-auto w-[calc(100%-2rem)] max-w-2xl border border-border-dark bg-surface-cardDark p-6 text-text-inverse shadow-lg backdrop:bg-black/80 backdrop:backdrop-blur-xs sm:p-8"
+      >
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <span className="text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
+              Our Story
+            </span>
+            <Heading as="h2" size="md" className="mt-1 text-text-inverse">
+              Building Lasting Communities Across Nigeria
+            </Heading>
+          </div>
+          <button
+            type="button"
+            aria-label="Close story modal"
+            onClick={() => setStoryOpen(false)}
+            className="inline-flex size-9 shrink-0 items-center justify-center text-text-onDarkMuted hover:bg-white/10 hover:text-text-inverse"
+          >
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.75}
+              strokeLinecap="round"
+              className="size-5"
+            >
+              <path d="M18 6 6 18M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div className="relative mt-5 aspect-video w-full overflow-hidden bg-surface-dark">
+          <Image
+            src="/images/home/hero-video-poster.png"
+            alt="Dexta Africa story"
+            fill
+            className="object-cover opacity-85"
+          />
+          <div className="absolute inset-0 flex flex-col items-center justify-center bg-black/50 p-6 text-center">
+            <Text variant="lead" className="max-w-md text-text-inverse">
+              Dexta Africa delivers residential, hospitality, site &amp; service, and mixed-use
+              developments built for long-term value.
+            </Text>
+            <Link
+              href="/book-inspection"
+              onClick={() => setStoryOpen(false)}
+              className={buttonVariants({ variant: "primary", size: "sm", className: "mt-6" })}
+            >
+              Schedule a Site Inspection
+            </Link>
+          </div>
+        </div>
+      </dialog>
+    </section>
+  );
+}
