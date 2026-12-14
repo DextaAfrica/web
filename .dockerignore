@@ -1,0 +1,13 @@
+.git
+.github
+.githooks
+.next
+node_modules
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+.env*
+!.env.example
+coverage
+*.tsbuildinfo
+.DS_Store

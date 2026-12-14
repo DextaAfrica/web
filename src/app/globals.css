@@ -10,15 +10,12 @@
   }
 
   body {
-    background-color: theme("colors.background");
-    color: theme("colors.foreground");
-    font-family: theme("fontFamily.sans");
+    @apply bg-background font-sans text-foreground antialiased;
     overflow-x: clip;
   }
 
   :focus-visible {
-    outline: 2px solid theme("colors.brand.primary");
-    outline-offset: 2px;
+    @apply outline-2 outline-offset-2 outline-brand-primary;
   }
 
   :focus:not(:focus-visible) {

@@ -1,0 +1,14 @@
+#!/usr/bin/env sh
+set -eu
+
+MSG_FILE="$1"
+FIRST_LINE=$(head -n1 "$MSG_FILE")
+
+PATTERN="^(feat|fix|chore|docs|style|refactor|perf|test|build|ci|revert)(\([a-z0-9._-]+\))?: .{3,}$"
+
+if ! printf '%s' "$FIRST_LINE" | grep -Eq "$PATTERN"; then
+  echo "Invalid commit message: '$FIRST_LINE'"
+  echo "Expected Conventional Commits format: <type>(<optional-scope>): <description>"
+  echo "Allowed types: feat, fix, chore, docs, style, refactor, perf, test, build, ci, revert"
+  exit 1
+fi

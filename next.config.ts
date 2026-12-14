@@ -15,6 +15,9 @@ const cspHeader = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  output: "standalone",
+  reactStrictMode: true,
+  compress: true,
   poweredByHeader: false,
   typedRoutes: true,
   images: {

@@ -19,8 +19,7 @@ const containerVariants = createVariants({
 });
 
 export interface ContainerProps
-  extends HTMLAttributes<HTMLDivElement>,
-    VariantProps<typeof containerVariants> {}
+  extends HTMLAttributes<HTMLDivElement>, VariantProps<typeof containerVariants> {}
 
 export function Container({ size, className, children, ...props }: ContainerProps) {
   return (

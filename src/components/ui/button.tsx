@@ -11,7 +11,8 @@ export const buttonVariants = createVariants({
   ],
   variants: {
     variant: {
-      primary: "bg-brand-primary text-brand-primaryForeground shadow-xs hover:bg-brand-primaryHover",
+      primary:
+        "bg-brand-primary text-brand-primaryForeground shadow-xs hover:bg-brand-primaryHover",
       secondary: "bg-brand-secondary text-brand-secondaryForeground hover:opacity-90",
       outline: "border border-border bg-surface text-text-primary hover:bg-surface-muted",
       ghost: "bg-transparent text-text-secondary hover:bg-surface-muted hover:text-text-primary",
@@ -35,8 +36,7 @@ export const buttonVariants = createVariants({
 });
 
 export interface ButtonProps
-  extends ButtonHTMLAttributes<HTMLButtonElement>,
-    VariantProps<typeof buttonVariants> {
+  extends ButtonHTMLAttributes<HTMLButtonElement>, VariantProps<typeof buttonVariants> {
   isLoading?: boolean | undefined;
   leftIcon?: ReactNode | undefined;
   rightIcon?: ReactNode | undefined;
