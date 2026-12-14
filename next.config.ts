@@ -20,6 +20,10 @@ const nextConfig: NextConfig = {
   compress: true,
   poweredByHeader: false,
   typedRoutes: true,
+  agentRules: false,
+  experimental: {
+    agentUpgrade: false,
+  },
   images: {
     formats: ["image/avif", "image/webp"],
   },
