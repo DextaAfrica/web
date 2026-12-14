@@ -1,3 +1,1 @@
-export default function HomePage() {
-  return <main className="min-h-dvh bg-background" />;
-}
+export { default, metadata } from "./book-inspection/page";

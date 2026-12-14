@@ -5,23 +5,23 @@ import { createVariants, type VariantProps } from "@/lib/variants";
 export const buttonVariants = createVariants({
   base: [
     "inline-flex items-center justify-center gap-2 font-medium whitespace-nowrap select-none",
-    "rounded-md transition-all duration-150 cursor-pointer",
+    "rounded-none transition-colors duration-150 cursor-pointer",
     "disabled:pointer-events-none disabled:opacity-50",
-    "active:scale-[0.98]",
+    "active:scale-[0.99]",
   ],
   variants: {
     variant: {
-      primary:
-        "bg-brand-primary text-brand-primaryForeground shadow-xs hover:bg-brand-primaryHover",
+      primary: "bg-brand-primary text-brand-primaryForeground hover:bg-brand-primaryHover",
       secondary: "bg-brand-secondary text-brand-secondaryForeground hover:opacity-90",
       outline: "border border-border bg-surface text-text-primary hover:bg-surface-muted",
+      outlineDark: "border border-white bg-transparent text-text-inverse hover:bg-white/10",
       ghost: "bg-transparent text-text-secondary hover:bg-surface-muted hover:text-text-primary",
-      link: "h-auto rounded-none px-0 text-brand-primary underline-offset-4 hover:underline active:scale-100",
+      link: "h-auto px-0 text-brand-primary underline-offset-4 hover:underline active:scale-100",
     },
     size: {
-      sm: "h-8 px-3 text-body-sm",
-      md: "h-10 px-4 text-body-sm",
-      lg: "h-12 px-6 text-body-md",
+      sm: "h-11 px-6 text-body-sm",
+      md: "h-[52px] px-7 text-body-md",
+      lg: "h-[52px] px-7 text-body-md",
     },
     fullWidth: {
       true: "w-full",
