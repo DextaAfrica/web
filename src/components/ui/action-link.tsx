@@ -36,7 +36,12 @@ export function ActionLink({ href, children, external = false, className }: Acti
 
   if (external || typeof href === "string") {
     const strHref = typeof href === "string" ? href : href.pathname;
-    if (external || strHref.startsWith("tel:") || strHref.startsWith("mailto:") || strHref.startsWith("http")) {
+    if (
+      external ||
+      strHref.startsWith("tel:") ||
+      strHref.startsWith("mailto:") ||
+      strHref.startsWith("http")
+    ) {
       return (
         <a
           href={strHref}

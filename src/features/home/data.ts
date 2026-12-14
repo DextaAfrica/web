@@ -13,6 +13,7 @@ export interface PropertyListing {
   location: string;
   price: string;
   image: string;
+  imageClass?: string;
   href: Route;
 }
 
@@ -45,9 +46,11 @@ export interface InsightArticle {
   category: string;
   readTime: string;
   title: string;
+  excerpt: string;
   author: string;
   date: string;
   image: string;
+  imageClass?: string;
   href: Route;
 }
 
@@ -71,6 +74,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     location: "Lekki Peninsula II, Lagos",
     price: "₦20M",
     image: "/images/home/property-lennox.png",
+    imageClass: "object-center",
     href: "/book-inspection",
   },
   {
@@ -80,6 +84,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     location: "Lekki Peninsula II, Lagos",
     price: "₦20M",
     image: "/images/home/property-lodge.png",
+    imageClass: "object-[50%_62%]",
     href: "/book-inspection",
   },
   {
@@ -89,6 +94,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     location: "Ketu-Epe Expressway, Lagos",
     price: "₦35M",
     image: "/images/home/property-lennox.png",
+    imageClass: "object-center",
     href: "/book-inspection",
   },
   {
@@ -98,6 +104,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     location: "Kobape Road, Ogun State",
     price: "₦12M",
     image: "/images/home/property-lodge.png",
+    imageClass: "object-[50%_62%]",
     href: "/book-inspection",
   },
 ];
@@ -173,9 +180,12 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     category: "Real Estate",
     readTime: "8 min read",
     title: "How to Buy Property in Nigeria: What Every First-Time Buyer Should Know",
+    excerpt:
+      "A practical guide to title verification, Governor’s Consent, payment structures, and avoiding common pitfalls when acquiring land or residential units.",
     author: "Adaeze Okafor",
     date: "3 Nov 2026",
     image: "/images/home/insight-1.png",
+    imageClass: "object-center",
     href: "/book-inspection",
   },
   {
@@ -183,9 +193,12 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     category: "Dexta Updates",
     readTime: "4 min read",
     title: "Designing for Modern Living: The Thinking Behind Our Homes",
+    excerpt:
+      "How natural ventilation, spatial proportion, and durable material selection shape residential developments built for long-term comfort.",
     author: "Dexta Editorial Team",
     date: "27 Oct 2026",
     image: "/images/home/insight-2.png",
+    imageClass: "object-center",
     href: "/book-inspection",
   },
   {
@@ -193,9 +206,12 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     category: "Property Investment",
     readTime: "6 min read",
     title: "Follow the Roads: How Transport Links Influence Property Demand",
+    excerpt:
+      "Why arterial road upgrades, expressway corridors, and commute connectivity remain the strongest predictors of capital appreciation across Lagos and Ogun.",
     author: "Tunde Bakare",
     date: "16 Oct 2026",
     image: "/images/home/insight-3.png",
+    imageClass: "object-[50%_25%]",
     href: "/book-inspection",
   },
 ];

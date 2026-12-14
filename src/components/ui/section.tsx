@@ -29,10 +29,16 @@ const sectionVariants = createVariants({
 });
 
 export interface SectionProps
-  extends HTMLAttributes<HTMLElement>,
-    VariantProps<typeof sectionVariants> {}
+  extends HTMLAttributes<HTMLElement>, VariantProps<typeof sectionVariants> {}
 
-export function Section({ surface, spacing, bordered, className, children, ...props }: SectionProps) {
+export function Section({
+  surface,
+  spacing,
+  bordered,
+  className,
+  children,
+  ...props
+}: SectionProps) {
   return (
     <section className={cn(sectionVariants({ surface, spacing, bordered }), className)} {...props}>
       {children}

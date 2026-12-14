@@ -20,8 +20,7 @@ const headingVariants = createVariants({
 });
 
 export interface HeadingProps
-  extends HTMLAttributes<HTMLHeadingElement>,
-    VariantProps<typeof headingVariants> {
+  extends HTMLAttributes<HTMLHeadingElement>, VariantProps<typeof headingVariants> {
   as?: "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | undefined;
 }
 
@@ -49,9 +48,7 @@ const textVariants = createVariants({
   },
 });
 
-export interface TextProps
-  extends HTMLAttributes<HTMLElement>,
-    VariantProps<typeof textVariants> {
+export interface TextProps extends HTMLAttributes<HTMLElement>, VariantProps<typeof textVariants> {
   as?: "p" | "span" | "div" | undefined;
 }
 

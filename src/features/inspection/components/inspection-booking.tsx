@@ -4,7 +4,12 @@ import { InspectionForm } from "./inspection-form";
 
 export function InspectionBooking() {
   return (
-    <Section id="plan-visit" surface="white" spacing="md" className="scroll-mt-24 border-b border-border-subtle">
+    <Section
+      id="plan-visit"
+      surface="white"
+      spacing="md"
+      className="scroll-mt-24 border-b border-border-subtle"
+    >
       <Container>
         <div
           id="inspection-form"
