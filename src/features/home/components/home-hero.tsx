@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants, Container, Heading, Text } from "@/components/ui";
+import { ROUTES } from "@/lib/routes";
 import { HERO_METRICS } from "../data";
 
 export function HomeHero() {
@@ -21,7 +22,7 @@ export function HomeHero() {
   }, [storyOpen]);
 
   return (
-    <section className="relative overflow-hidden bg-surface-dark pt-10 pb-16 text-text-inverse sm:pt-14 sm:pb-24 lg:pt-18 lg:pb-28">
+    <section className="relative flex min-h-[calc(100dvh-5rem)] items-center overflow-hidden bg-surface-dark pt-12 pb-20 text-text-inverse sm:pt-16 sm:pb-24 lg:min-h-[calc(100dvh-6rem)] lg:pt-20 lg:pb-28">
       {/* Official Figma Africa dot-map asset */}
       <Image
         src="/images/inspection/africa-dot-map.png"
@@ -30,31 +31,47 @@ export function HomeHero() {
         width={506}
         height={463}
         priority
-        className="pointer-events-none absolute top-4 left-12 h-70 w-auto object-contain opacity-[0.07] select-none sm:h-95 lg:left-35 lg:h-115.75"
+        className="pointer-events-none absolute top-8 left-12 h-70 w-auto object-contain opacity-[0.07] select-none sm:h-95 lg:left-35 lg:h-115.75"
       />
 
       <Container className="relative z-10">
-        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-10">
-          <div className="flex flex-col justify-between lg:col-span-6 lg:pt-14">
+        <div className="grid grid-cols-1 items-stretch gap-12 lg:grid-cols-12 lg:gap-12">
+          <div className="flex flex-col justify-between lg:col-span-6 lg:py-6">
             <div>
-              <h1 className="animate-hero-in font-display text-[clamp(2.5rem,4.5vw,3.75rem)] leading-none font-medium tracking-[-0.015em] text-text-inverse">
+              <span className="animate-hero-in inline-block text-caption font-medium tracking-[1.12px] text-brand-primary uppercase">
+                Dexta Africa Real Estate
+              </span>
+
+              <h1
+                style={{ animationDelay: "80ms" }}
+                className="animate-hero-in mt-4 font-display text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.02em] text-text-inverse"
+              >
                 Live. Invest.
                 <br />
                 Build a Legacy.
               </h1>
 
+              <Text
+                style={{ animationDelay: "140ms" }}
+                variant="lead"
+                className="animate-hero-in mt-5 max-w-lg text-text-onDarkMuted"
+              >
+                Thoughtfully engineered residential, hospitality, and mixed-use communities across
+                Lagos and Ogun State.
+              </Text>
+
               <div
-                style={{ animationDelay: "120ms" }}
-                className="animate-hero-in mt-8 flex flex-wrap items-center gap-4 sm:mt-11 sm:gap-5"
+                style={{ animationDelay: "200ms" }}
+                className="animate-hero-in mt-8 flex flex-wrap items-center gap-4 sm:mt-10 sm:gap-6"
               >
                 <Link
-                  href={{ pathname: "/", hash: "properties" }}
+                  href={ROUTES.PROPERTIES}
                   className={buttonVariants({ variant: "primary", size: "md" })}
                 >
                   View Our Projects
                 </Link>
                 <Link
-                  href="/book-inspection"
+                  href={ROUTES.BOOK_INSPECTION}
                   className="text-body-md font-medium text-text-inverse transition-opacity hover:opacity-75"
                 >
                   Or Contact Sales
@@ -63,8 +80,8 @@ export function HomeHero() {
             </div>
 
             <div
-              style={{ animationDelay: "220ms" }}
-              className="animate-hero-in mt-12 grid grid-cols-3 sm:max-w-132.75 lg:mt-16"
+              style={{ animationDelay: "260ms" }}
+              className="animate-hero-in mt-12 grid grid-cols-3 divide-x divide-white/10 sm:max-w-132.75 lg:mt-16"
             >
               {HERO_METRICS.map((metric) => (
                 <div
@@ -87,7 +104,7 @@ export function HomeHero() {
               type="button"
               onClick={() => setStoryOpen(true)}
               aria-label="Watch the Dexta story"
-              className="group relative block h-80 w-full cursor-pointer overflow-hidden bg-surface-cardDark text-left sm:h-110 lg:h-147"
+              className="group relative block h-88 w-full cursor-pointer overflow-hidden bg-surface-cardDark text-left sm:h-120 lg:h-160"
             >
               <Image
                 src="/images/home/hero-video-poster.png"
@@ -95,16 +112,16 @@ export function HomeHero() {
                 fill
                 priority
                 sizes="(max-width: 1024px) 100vw, 622px"
-                className="object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+                className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[#0b0b0b]/55"
+                className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[#0b0b0b]/60"
               />
 
               <span
                 aria-hidden="true"
-                className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-white pl-1 transition-transform duration-200 group-hover:scale-105 sm:size-20"
+                className="absolute top-1/2 left-1/2 flex size-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-white pl-1 shadow-lg ring-8 ring-white/15 transition-all duration-300 group-hover:scale-105 group-hover:ring-white/30 sm:size-20"
               >
                 <img
                   src="/images/home/icon-play.svg"
@@ -117,7 +134,9 @@ export function HomeHero() {
 
               <span className="absolute bottom-6 left-6 flex items-center gap-2.5 sm:bottom-8 sm:left-8">
                 <span aria-hidden="true" className="size-1.5 bg-brand-primary" />
-                <span className="text-body-sm text-text-inverse">Watch the Dexta story</span>
+                <span className="text-body-sm font-medium text-text-inverse">
+                  Watch the Dexta story
+                </span>
               </span>
             </button>
           </div>
@@ -175,7 +194,7 @@ export function HomeHero() {
               developments built for long-term value.
             </Text>
             <Link
-              href="/book-inspection"
+              href={ROUTES.BOOK_INSPECTION}
               onClick={() => setStoryOpen(false)}
               className={buttonVariants({ variant: "primary", size: "sm", className: "mt-6" })}
             >

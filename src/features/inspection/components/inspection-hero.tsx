@@ -3,7 +3,7 @@ import { buttonVariants, Container, Text } from "@/components/ui";
 
 export function InspectionHero() {
   return (
-    <section className="relative overflow-hidden bg-surface-dark py-20 text-text-inverse sm:py-28 lg:py-36">
+    <section className="relative flex min-h-[min(76dvh,680px)] items-center overflow-hidden bg-surface-dark py-24 text-text-inverse sm:py-32 lg:py-40">
       {/* Official Figma Africa dot-map asset */}
       <Image
         src="/images/inspection/africa-dot-map.png"
@@ -22,7 +22,7 @@ export function InspectionHero() {
 
         <h1
           style={{ animationDelay: "90ms" }}
-          className="animate-hero-in mt-4 font-display text-[clamp(2.25rem,5vw,3.75rem)] leading-[1.04] font-medium tracking-[-0.015em] text-text-inverse"
+          className="animate-hero-in mt-4 font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.02em] text-text-inverse"
         >
           See the Property
           <br />
@@ -32,7 +32,7 @@ export function InspectionHero() {
         <Text
           style={{ animationDelay: "180ms" }}
           variant="lead"
-          className="animate-hero-in mt-5 max-w-162.5 text-text-onDarkMuted sm:mt-7"
+          className="animate-hero-in mt-6 max-w-162.5 text-text-onDarkMuted sm:mt-7"
         >
           A property visit gives you the opportunity to experience the location, explore the
           development and get your questions answered by the Dexta Africa team.
@@ -40,7 +40,7 @@ export function InspectionHero() {
 
         <div
           style={{ animationDelay: "260ms" }}
-          className="animate-hero-in mt-8 w-full sm:mt-11 sm:w-auto"
+          className="animate-hero-in mt-9 w-full sm:mt-11 sm:w-auto"
         >
           <a
             href="#inspection-form"

@@ -28,13 +28,15 @@ const GET_STARTED_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="bg-surface-dark pt-24 pb-12 text-text-inverse lg:pt-32">
+    <footer className="bg-surface-dark pt-20 pb-10 text-text-inverse sm:pt-24 lg:pt-32 lg:pb-12">
       <Container>
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="flex flex-col lg:col-span-5">
-            <DextaLogo size="md" />
+            <Link href={ROUTES.HOME} className="w-fit">
+              <DextaLogo size="md" />
+            </Link>
 
-            <div className="mt-10 flex flex-col gap-4">
+            <div className="mt-10 flex flex-col gap-3">
               <span className="text-caption font-bold tracking-[1.12px] text-text-onDarkMuted uppercase">
                 Head Office Address
               </span>
@@ -44,7 +46,22 @@ export function SiteFooter() {
               </address>
             </div>
 
-            <div className="mt-10 flex items-center gap-1.5" aria-label="Regulatory registrations">
+            <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-body-sm">
+              <a
+                href="tel:+2348160144427"
+                className="text-text-inverse transition-opacity hover:opacity-75"
+              >
+                +2348160144427
+              </a>
+              <a
+                href="mailto:info@dextaafrica.com"
+                className="text-text-onDarkMuted transition-colors hover:text-text-inverse"
+              >
+                info@dextaafrica.com
+              </a>
+            </div>
+
+            <div className="mt-8 flex items-center gap-1.5" aria-label="Regulatory registrations">
               <div className="flex h-8.5 w-18 items-center justify-center bg-white px-1 py-1.5">
                 <Image
                   src="/images/brand/regulator-1.png"
@@ -76,18 +93,18 @@ export function SiteFooter() {
           </div>
 
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5 sm:gap-6">
               <span className="text-caption font-medium tracking-[1.12px] text-text-onDarkMuted uppercase">
                 Follow
               </span>
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-3.5 sm:gap-4">
                 {FOLLOW_LINKS.map((item) => (
                   <li key={item.label}>
                     <a
                       href={item.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[15px] leading-5 text-text-inverse transition-opacity hover:opacity-75"
+                      className="group inline-flex items-center gap-1.5 text-[15px] leading-5 text-text-inverse transition-opacity hover:opacity-80"
                     >
                       <span>{item.label}</span>
                       <img
@@ -96,7 +113,7 @@ export function SiteFooter() {
                         aria-hidden="true"
                         width={14}
                         height={14}
-                        className="size-3.5"
+                        className="size-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
                       />
                     </a>
                   </li>
@@ -104,11 +121,11 @@ export function SiteFooter() {
               </ul>
             </div>
 
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5 sm:gap-6">
               <span className="text-caption font-medium tracking-[1.12px] text-text-onDarkMuted uppercase">
                 Company
               </span>
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-3.5 sm:gap-4">
                 {COMPANY_LINKS.map((item) => (
                   <li key={item.label}>
                     <Link
@@ -122,11 +139,11 @@ export function SiteFooter() {
               </ul>
             </div>
 
-            <div className="flex flex-col gap-6">
+            <div className="flex flex-col gap-5 sm:gap-6">
               <span className="text-caption font-medium tracking-[1.12px] text-text-onDarkMuted uppercase">
                 Get started
               </span>
-              <ul className="flex flex-col gap-4">
+              <ul className="flex flex-col gap-3.5 sm:gap-4">
                 {GET_STARTED_LINKS.map((item) => (
                   <li key={item.label}>
                     <Link
@@ -142,23 +159,30 @@ export function SiteFooter() {
           </div>
         </div>
 
-        <div className="mt-20 flex flex-col justify-between gap-4 border-t border-border-dark pt-7 sm:flex-row sm:items-center lg:mt-24">
+        <div className="mt-16 flex flex-col justify-between gap-4 border-t border-border-dark pt-7 sm:flex-row sm:items-center lg:mt-24">
           <Text as="p" variant="small" className="text-text-onDarkMuted">
             © 2026 Dexta Africa. All rights reserved.
           </Text>
-          <div className="flex items-center gap-8">
+
+          <div className="flex flex-wrap items-center gap-6 sm:gap-8">
             <Link
-              href="/book-inspection"
+              href={ROUTES.BOOK_INSPECTION}
               className="text-body-sm text-text-onDarkMuted transition-colors hover:text-text-inverse"
             >
               Privacy Policy
             </Link>
             <Link
-              href="/book-inspection"
+              href={ROUTES.BOOK_INSPECTION}
               className="text-body-sm text-text-onDarkMuted transition-colors hover:text-text-inverse"
             >
               Terms &amp; Conditions
             </Link>
+            <a
+              href="#main-content"
+              className="text-body-sm font-medium text-text-inverse transition-opacity hover:opacity-75"
+            >
+              Back to top ↑
+            </a>
           </div>
         </div>
       </Container>
