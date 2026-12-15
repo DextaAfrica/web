@@ -1,8 +1,16 @@
 import type { MetadataRoute } from "next";
+import { PROJECT_SLUGS } from "@/features/projects/data";
 import { env } from "@/lib/env";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
+  const projectRoutes: MetadataRoute.Sitemap = PROJECT_SLUGS.map((slug) => ({
+    url: `${env.NEXT_PUBLIC_SITE_URL}/projects/${slug}`,
+    lastModified: now,
+    changeFrequency: "weekly",
+    priority: 0.85,
+  }));
+
   return [
     {
       url: env.NEXT_PUBLIC_SITE_URL,
@@ -16,6 +24,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.9,
     },
+    ...projectRoutes,
     {
       url: `${env.NEXT_PUBLIC_SITE_URL}/about`,
       lastModified: now,

@@ -22,11 +22,14 @@ function parseMetricValue(value: string): { target: number; suffix: string } | n
  */
 export function AnimatedCounter({ value, durationMs = 1100, className }: AnimatedCounterProps) {
   const parsed = parseMetricValue(value);
+  const target = parsed?.target;
+  const suffix = parsed?.suffix ?? "";
   const ref = useRef<HTMLSpanElement>(null);
+  const hasAnimatedRef = useRef(false);
   const [displayValue, setDisplayValue] = useState(value);
 
   useEffect(() => {
-    if (!parsed) return;
+    if (target === undefined || hasAnimatedRef.current) return;
     const node = ref.current;
     if (!node || typeof window === "undefined") return;
 
@@ -38,16 +41,16 @@ export function AnimatedCounter({ value, durationMs = 1100, className }: Animate
     }
 
     let frameId = 0;
-    let started = false;
 
     const animate = () => {
+      hasAnimatedRef.current = true;
       const start = performance.now();
       const step = (now: number) => {
         const elapsed = now - start;
         const t = Math.min(1, elapsed / durationMs);
         const eased = 1 - Math.pow(1 - t, 3);
-        const current = Math.round(parsed.target * eased);
-        setDisplayValue(`${current}${parsed.suffix}`);
+        const current = Math.round(target * eased);
+        setDisplayValue(`${current}${suffix}`);
         if (t < 1) {
           frameId = window.requestAnimationFrame(step);
         }
@@ -57,8 +60,7 @@ export function AnimatedCounter({ value, durationMs = 1100, className }: Animate
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting && !started) {
-          started = true;
+        if (entries[0]?.isIntersecting && !hasAnimatedRef.current) {
           observer.disconnect();
           animate();
         }
@@ -72,7 +74,7 @@ export function AnimatedCounter({ value, durationMs = 1100, className }: Animate
       observer.disconnect();
       if (frameId) window.cancelAnimationFrame(frameId);
     };
-  }, [durationMs, parsed]);
+  }, [durationMs, target, suffix]);
 
   return (
     <span ref={ref} className={className}>

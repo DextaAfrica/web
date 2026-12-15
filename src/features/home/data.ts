@@ -75,7 +75,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦20M",
     image: "/images/home/property-lennox.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/projects/d-lennox" as Route,
   },
   {
     id: "d-lodge",
@@ -85,7 +85,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦20M",
     image: "/images/home/property-lodge.png",
     imageClass: "object-[50%_62%]",
-    href: "/book-inspection",
+    href: "/projects/d-lodge" as Route,
   },
   {
     id: "d-court",
