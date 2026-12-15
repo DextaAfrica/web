@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect } from "react";
-import { Button, Container, Heading, Text } from "@/components/ui";
+import { PageShell } from "@/components/layout/page-shell";
+import { Button, Container, Eyebrow, Heading, Section, Text } from "@/components/ui";
 
 export default function GlobalError({
   error,
@@ -15,14 +16,21 @@ export default function GlobalError({
   }, [error]);
 
   return (
-    <main className="flex min-h-dvh items-center bg-background py-16">
-      <Container size="sm" className="flex flex-col items-start gap-4">
-        <Heading as="h1" size="xl">
-          Something went wrong
-        </Heading>
-        <Text variant="lead">An unexpected error occurred.</Text>
-        <Button onClick={reset}>Try again</Button>
-      </Container>
-    </main>
+    <PageShell showClosingCta={false}>
+      <Section surface="white" spacing="lg">
+        <Container size="sm" className="flex flex-col items-start gap-4">
+          <Eyebrow>Unexpected Error</Eyebrow>
+          <Heading as="h1" size="xl" className="font-normal">
+            Something went wrong.
+          </Heading>
+          <Text variant="lead">
+            An unexpected error occurred while rendering this page. Please try again.
+          </Text>
+          <Button onClick={reset} className="mt-2">
+            Try again
+          </Button>
+        </Container>
+      </Section>
+    </PageShell>
   );
 }

@@ -11,6 +11,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${env.NEXT_PUBLIC_SITE_URL}/about`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
       url: `${env.NEXT_PUBLIC_SITE_URL}/book-inspection`,
       lastModified: now,
       changeFrequency: "weekly",

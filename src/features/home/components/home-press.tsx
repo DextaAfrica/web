@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { Container, Reveal } from "@/components/ui";
+import { Container, Reveal, Section } from "@/components/ui";
 import { PRESS_OUTLETS } from "../data";
 
 function PressLogo({ outlet }: { outlet: (typeof PRESS_OUTLETS)[number] }) {
@@ -28,7 +28,7 @@ function PressLogo({ outlet }: { outlet: (typeof PRESS_OUTLETS)[number] }) {
 
 export function HomePress() {
   return (
-    <section className="border-y border-border-subtle bg-background py-12 sm:py-14">
+    <Section surface="white" spacing="sm" className="border-y border-border-subtle">
       <Container>
         <Reveal>
           <div className="flex flex-col items-center gap-7 sm:gap-9">
@@ -54,6 +54,6 @@ export function HomePress() {
           </div>
         </Reveal>
       </Container>
-    </section>
+    </Section>
   );
 }
