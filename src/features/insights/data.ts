@@ -6,6 +6,11 @@ export type InsightCategory =
 export interface EditorialSection {
   heading?: string;
   paragraphs: string[];
+  bullets?: string[];
+  pullQuote?: {
+    quote: string;
+    attribution: string;
+  };
 }
 
 export interface EditorialArticle {
@@ -74,27 +79,58 @@ export const LEAD_INSIGHT: EditorialArticle = {
   sections: [
     {
       paragraphs: [
-        "Buying your first home or investment plot in Nigeria is one of the most consequential financial decisions you will make. Beyond aesthetics and headline pricing, long-term peace of mind depends on due diligence, title clarity, and choosing a developer with a verifiable track record.",
-        "Whether you are evaluating an off-plan apartment in Lekki Peninsula II or a serviced plot along the Ketu-Epe or Kobape corridors, following a disciplined verification process protects your capital from day one.",
+        "Buying your first property is one of the most significant decisions you will make. It is also one of the most rewarding, provided you approach it with patience, good information and the right questions. For many first-time buyers in Nigeria, the challenge is not a lack of ambition but knowing where to begin.",
+        "This guide brings together the practical steps we encourage every buyer to take, from clarifying what you need to understanding the paperwork, inspecting the property and planning your finances. It is not a substitute for professional legal or financial advice, but it will help you ask better questions and move forward with confidence.",
       ],
     },
     {
-      heading: "1. Verify Title Documentation Before Payment",
+      heading: "Start With Clarity on What You Need",
       paragraphs: [
-        "Always confirm the root of title—such as a Certificate of Occupancy (C of O), Governor’s Consent, or Excision/Gazette—and verify survey coordinates at the relevant state land registry.",
-        "Reputable developers provide transparent access to documentation copies during inspection so your legal counsel can conduct an independent search without friction.",
+        "Before you look at listings, take time to define what the property needs to do for you. Is it a home for your family, a first step onto the property ladder or a long-term investment? Each goal leads to different priorities around location, size, budget and timing.",
+        "Write down the essentials, such as the number of bedrooms, proximity to work or school and access to good roads, and separate them from the features that would be nice to have. A clear brief makes it easier to compare options objectively and to recognise the right property when you see it.",
       ],
     },
     {
-      heading: "2. Inspect the Physical Site and Infrastructure",
+      heading: "Understand the Documents Before You Pay",
       paragraphs: [
-        "Photographs never tell the full story of topography, drainage gradients, or neighborhood accessibility. Schedule a guided physical inspection to evaluate road networks, perimeter security, and ongoing civil works.",
+        "Documentation is where many buyers feel least confident, and where careful attention matters most. Requirements vary by state and by type of property, so the exact documents will depend on what you are buying. As a starting point, ask the seller or developer to provide and explain:",
+      ],
+      bullets: [
+        "The title document for the property, such as a Certificate of Occupancy or Governor’s Consent, where applicable.",
+        "A survey plan that clearly matches the land or building you are being shown.",
+        "The sale agreement or Deed of Assignment, reviewed by your own lawyer before you sign.",
+      ],
+      pullQuote: {
+        quote:
+          "“The right property is not simply the one you can afford today. It is the one you fully understand before you sign.”",
+        attribution: "Adaeze Okafor, Senior Property Advisor",
+      },
+    },
+    {
+      heading: "Visit, Inspect and Ask Questions",
+      paragraphs: [
+        "Photographs and renders are a useful introduction, but nothing replaces seeing a property in person. Visit at different times of day if you can. Observe the condition of access roads, drainage after rainfall, the reliability of power and water, and the general upkeep of the surrounding area.",
+        "For off-plan or developing projects, ask to see the site itself and to understand what has been completed, what is underway and what is still planned. Ask how progress is communicated to buyers, and what happens if timelines change.",
       ],
     },
     {
-      heading: "3. Understand Payment Plans and Statutory Fees",
+      heading: "Plan Your Finances Realistically",
       paragraphs: [
-        "Clarify all-inclusive costs upfront: initial deposit, installment schedule, zero-interest windows, documentation fees, and expected handover timelines. Written clarity prevents surprises midway through construction.",
+        "The purchase price is only part of the cost of ownership. Budget for legal fees, documentation and registration costs, service charges where they apply, and any finishing or furnishing the property may need. Building these into your plan early helps you avoid pressure later.",
+        "If a payment plan is offered, read its terms carefully: the schedule, what happens if a payment is delayed and when ownership documents will be transferred. Compare it with other options, such as a mortgage or saving towards a larger deposit, and choose the structure that fits your income comfortably.",
+      ],
+    },
+    {
+      heading: "Work With People You Can Verify",
+      paragraphs: [
+        "Take time to research the developer, agent or seller. Look at their completed projects, speak to previous buyers where possible and confirm that the company is properly registered. Transparency about pricing, documentation and timelines is a good sign; reluctance to answer straightforward questions is not.",
+      ],
+    },
+    {
+      heading: "Taking the Next Step",
+      paragraphs: [
+        "Buying your first property does not need to be overwhelming. With a clear brief, careful attention to documents, a thorough inspection and a realistic financial plan, you can make a decision you will feel good about for years to come.",
+        "If you are considering one of our developments, our team is happy to walk you through the details and arrange an inspection at a time that suits you.",
       ],
     },
   ],
