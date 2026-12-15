@@ -46,7 +46,6 @@ export function HomeTestimonials() {
   const total = TESTIMONIALS.length;
   const active = TESTIMONIALS[index % total]!;
   const fullQuote = `${active.leadQuote} ${active.mutedQuote}`;
-  const slideProgress = (((index % total) + 1) / total) * 100;
 
   const handlePrev = () => setIndex((prev) => (prev - 1 + total) % total);
   const handleNext = () => setIndex((prev) => (prev + 1) % total);
@@ -84,37 +83,13 @@ export function HomeTestimonials() {
             onKeyDown={handleKeyDown}
             aria-roledescription="carousel"
             aria-label="Client and leadership testimonials"
-            className="group mt-10 flex flex-col justify-between gap-12 border border-border-subtle bg-surface-muted p-6 transition-colors duration-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:p-10 lg:mt-14 lg:min-h-132 lg:p-12"
+            className="group mt-10 flex flex-col justify-between gap-12 bg-surface-muted p-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-primary sm:p-10 lg:mt-14 lg:min-h-125.75 lg:p-12"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-border-subtle pb-5">
-              <div className="flex items-center gap-3">
-                <span className="font-mono text-caption text-text-primary tabular-nums">
-                  {String((index % total) + 1).padStart(2, "0")}
-                </span>
-                <span className="h-px w-5 bg-border-strong" aria-hidden="true" />
-                <span className="font-mono text-caption text-text-muted tabular-nums">
-                  {String(total).padStart(2, "0")}
-                </span>
-              </div>
-
-              <div className="flex items-center gap-3">
-                <span className="hidden font-mono text-xs tracking-wider text-text-muted uppercase sm:inline">
-                  Verified Perspective
-                </span>
-                <div className="h-0.5 w-20 overflow-hidden bg-border-subtle" aria-hidden="true">
-                  <div
-                    className="h-full bg-brand-primary transition-all duration-500 ease-out"
-                    style={{ width: `${slideProgress}%` }}
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="flex justify-end py-2">
+            <div className="flex justify-end">
               <ScrollRevealQuote quote={fullQuote} activeId={active.id} />
             </div>
 
-            <div className="flex flex-col justify-between gap-6 border-t border-border-subtle pt-6 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
               <div
                 key={`${active.id}-meta`}
                 className="animate-hero-in flex items-end gap-5 sm:gap-6"
@@ -148,7 +123,7 @@ export function HomeTestimonials() {
                   type="button"
                   onClick={handlePrev}
                   aria-label="Previous testimonial"
-                  className="group/btn flex size-14 cursor-pointer items-center justify-center border border-border-subtle bg-surface transition-all duration-200 hover:border-border-strong hover:bg-surface-subtle"
+                  className="group/btn flex size-14 cursor-pointer items-center justify-center bg-surface transition-colors duration-200 hover:bg-border-subtle"
                 >
                   <img
                     src="/images/home/icon-arrow-left.svg"
@@ -163,7 +138,7 @@ export function HomeTestimonials() {
                   type="button"
                   onClick={handleNext}
                   aria-label="Next testimonial"
-                  className="group/btn flex size-14 cursor-pointer items-center justify-center border border-border-subtle bg-surface transition-all duration-200 hover:border-border-strong hover:bg-surface-subtle"
+                  className="group/btn flex size-14 cursor-pointer items-center justify-center bg-surface transition-colors duration-200 hover:bg-border-subtle"
                 >
                   <img
                     src="/images/home/icon-arrow-right-dark.svg"

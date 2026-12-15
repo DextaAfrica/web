@@ -36,48 +36,41 @@ export function HomeProperties() {
               </Heading>
             </div>
 
-            <div className="flex items-center gap-4">
-              <span className="font-mono text-caption text-text-muted tabular-nums">
-                {String((startIndex % total) + 1).padStart(2, "0")} /{" "}
-                {String(total).padStart(2, "0")}
-              </span>
-
-              <div
-                className="flex items-center gap-3"
-                role="group"
-                aria-label="Property carousel controls"
+            <div
+              className="flex items-center gap-3"
+              role="group"
+              aria-label="Property carousel controls"
+            >
+              <button
+                type="button"
+                onClick={handlePrev}
+                aria-label="Previous properties"
+                className="group/btn flex size-14 cursor-pointer items-center justify-center bg-surface-muted transition-colors hover:bg-border-subtle"
               >
-                <button
-                  type="button"
-                  onClick={handlePrev}
-                  aria-label="Previous properties"
-                  className="flex size-14 cursor-pointer items-center justify-center bg-surface-muted transition-colors hover:bg-border-subtle"
-                >
-                  <img
-                    src="/images/home/icon-arrow-left.svg"
-                    alt=""
-                    aria-hidden="true"
-                    width={20}
-                    height={20}
-                    className="size-5"
-                  />
-                </button>
-                <button
-                  type="button"
-                  onClick={handleNext}
-                  aria-label="Next properties"
-                  className="flex size-14 cursor-pointer items-center justify-center bg-brand-primary transition-colors hover:bg-brand-primaryHover"
-                >
-                  <img
-                    src="/images/home/icon-arrow-right.svg"
-                    alt=""
-                    aria-hidden="true"
-                    width={20}
-                    height={20}
-                    className="size-5"
-                  />
-                </button>
-              </div>
+                <img
+                  src="/images/home/icon-arrow-left.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  className="size-5 transition-transform duration-200 group-hover/btn:-translate-x-0.5"
+                />
+              </button>
+              <button
+                type="button"
+                onClick={handleNext}
+                aria-label="Next properties"
+                className="group/btn flex size-14 cursor-pointer items-center justify-center bg-brand-primary transition-colors hover:bg-brand-primaryHover"
+              >
+                <img
+                  src="/images/home/icon-arrow-right.svg"
+                  alt=""
+                  aria-hidden="true"
+                  width={20}
+                  height={20}
+                  className="size-5 transition-transform duration-200 group-hover/btn:translate-x-0.5"
+                />
+              </button>
             </div>
           </div>
         </Reveal>
