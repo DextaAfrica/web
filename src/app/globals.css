@@ -1,6 +1,80 @@
 @import "tailwindcss";
 @config "../../tailwind.config.ts";
 
+/* Three-state semantic theme tokens: default (hybrid editorial), light, dark */
+:root,
+[data-theme="default"] {
+  --color-background: #ffffff;
+  --color-foreground: #0b0b0b;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f4f3f1;
+  --color-surface-subtle: #e4e1dc;
+  --color-surface-dark: #0b0b0b;
+  --color-surface-card-dark: #171717;
+  --color-brand-primary: #ff0000;
+  --color-brand-primary-hover: #d90000;
+  --color-brand-primary-foreground: #ffffff;
+  --color-brand-secondary: #171717;
+  --color-brand-secondary-foreground: #ffffff;
+  --color-text-primary: #0b0b0b;
+  --color-text-secondary: #5f5b57;
+  --color-text-muted: #9a9590;
+  --color-text-inverse: #ffffff;
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.72);
+  --color-border-subtle: #e4e1dc;
+  --color-border-strong: #9a9590;
+  --color-border-dark: rgba(255, 255, 255, 0.18);
+  color-scheme: light;
+}
+
+[data-theme="light"] {
+  --color-background: #ffffff;
+  --color-foreground: #0b0b0b;
+  --color-surface: #ffffff;
+  --color-surface-muted: #f6f5f3;
+  --color-surface-subtle: #eae7e2;
+  --color-surface-dark: #f4f3f1;
+  --color-surface-card-dark: #ffffff;
+  --color-brand-primary: #ff0000;
+  --color-brand-primary-hover: #d90000;
+  --color-brand-primary-foreground: #ffffff;
+  --color-brand-secondary: #171717;
+  --color-brand-secondary-foreground: #ffffff;
+  --color-text-primary: #0b0b0b;
+  --color-text-secondary: #5f5b57;
+  --color-text-muted: #8b8680;
+  --color-text-inverse: #0b0b0b;
+  --color-text-on-dark-muted: rgba(11, 11, 11, 0.68);
+  --color-border-subtle: #e4e1dc;
+  --color-border-strong: #9a9590;
+  --color-border-dark: rgba(11, 11, 11, 0.14);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --color-background: #0b0b0b;
+  --color-foreground: #f5f4f2;
+  --color-surface: #121212;
+  --color-surface-muted: #181818;
+  --color-surface-subtle: #242424;
+  --color-surface-dark: #0b0b0b;
+  --color-surface-card-dark: #171717;
+  --color-brand-primary: #ff0000;
+  --color-brand-primary-hover: #d90000;
+  --color-brand-primary-foreground: #ffffff;
+  --color-brand-secondary: #f5f4f2;
+  --color-brand-secondary-foreground: #0b0b0b;
+  --color-text-primary: #f5f4f2;
+  --color-text-secondary: #b8b3ad;
+  --color-text-muted: #847f79;
+  --color-text-inverse: #0b0b0b;
+  --color-text-on-dark-muted: rgba(255, 255, 255, 0.72);
+  --color-border-subtle: #262626;
+  --color-border-strong: #4a4744;
+  --color-border-dark: rgba(255, 255, 255, 0.16);
+  color-scheme: dark;
+}
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -65,15 +139,28 @@
 
 .reveal-block {
   opacity: 0;
-  transform: translate3d(0, 20px, 0);
+  transform: translate3d(0, 24px, 0);
+  filter: blur(4px);
   transition:
-    opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 750ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 750ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 750ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-block[data-variant="fade"] {
+  transform: none;
+  filter: blur(3px);
+}
+
+.reveal-block[data-variant="scale"] {
+  transform: translate3d(0, 16px, 0) scale(0.985);
+  filter: blur(4px);
 }
 
 .reveal-block[data-visible="true"] {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -89,6 +176,7 @@
   .reveal-block {
     opacity: 1 !important;
     transform: none !important;
+    filter: none !important;
     transition: none !important;
   }
 }

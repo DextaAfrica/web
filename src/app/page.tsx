@@ -1,6 +1,4 @@
-import { ClosingCtaBanner } from "@/components/layout/closing-cta-banner";
-import { SiteFooter } from "@/components/layout/site-footer";
-import { SiteHeader } from "@/components/layout/site-header";
+import { PageShell } from "@/components/layout/page-shell";
 import {
   HomeAbout,
   HomeExpertise,
@@ -22,20 +20,15 @@ export const metadata = constructMetadata({
 
 export default function HomePage() {
   return (
-    <div className="flex min-h-dvh flex-col">
-      <SiteHeader />
-      <main id="main-content" className="flex-1">
-        <HomeHero />
-        <HomeProperties />
-        <HomeAbout />
-        <HomeExpertise />
-        <HomeTestimonials />
-        <HomePress />
-        <HomeInsights />
-        <HomeFaq />
-        <ClosingCtaBanner />
-      </main>
-      <SiteFooter />
-    </div>
+    <PageShell>
+      <HomeHero />
+      <HomeProperties />
+      <HomeAbout />
+      <HomeExpertise />
+      <HomeTestimonials />
+      <HomePress />
+      <HomeInsights />
+      <HomeFaq />
+    </PageShell>
   );
 }
