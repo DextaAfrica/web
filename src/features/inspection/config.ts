@@ -1,8 +1,10 @@
 export const INSPECTION_PROJECTS = [
-  { value: "dexta-residences-lekki", label: "Dexta Residences — Lekki Phase 1" },
-  { value: "dexta-towers-vi", label: "Dexta Towers — Victoria Island" },
-  { value: "dexta-court-ikoyi", label: "Dexta Court — Ikoyi" },
-  { value: "dexta-gardens-ajah", label: "Dexta Gardens — Ajah" },
+  { value: "d-lennox", label: "D’Lennox Residential — Lekki Peninsula II, Lagos" },
+  { value: "d-lodge", label: "D’Lodge Apartment — Lekki Peninsula II, Ajah, Lagos" },
+  { value: "origin-prime", label: "Origin Prime — Ketu-Epe Expressway, Lagos" },
+  { value: "olumo-county", label: "Olumo County Estate — Kobape Road, Ogun" },
+  { value: "kingsway-estate", label: "Kingsway Estate — Ala-Ijebu, Ogun State" },
+  { value: "olumo-resort", label: "Olumo Resort & Estate — Kobape Road, Ogun" },
 ] as const;
 
 export const INSPECTION_TIME_SLOTS = [

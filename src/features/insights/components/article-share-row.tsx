@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { trackEvent } from "@/lib/analytics";
+import { buildShareUrl, copyToClipboard, type SharePlatform } from "@/lib/url";
 
 export function ArticleShareRow({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
@@ -9,27 +10,16 @@ export function ArticleShareRow({ title }: { title: string }) {
   const getShareUrl = () =>
     typeof window !== "undefined" ? window.location.href : "https://dextaafrica.com/insights";
 
-  const openShare = (platform: "linkedin" | "x" | "facebook" | "whatsapp") => {
-    const url = encodeURIComponent(getShareUrl());
-    const text = encodeURIComponent(title);
-    const targets: Record<typeof platform, string> = {
-      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
-      x: `https://x.com/intent/tweet?url=${url}&text=${text}`,
-      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
-      whatsapp: `https://wa.me/?text=${text}%20${url}`,
-    };
+  const openShare = (platform: SharePlatform) => {
     trackEvent("cta_click", { location: "article_share", channel: platform });
-    window.open(targets[platform], "_blank", "noopener,noreferrer");
+    window.open(buildShareUrl(platform, getShareUrl(), title), "_blank", "noopener,noreferrer");
   };
 
   const handleCopy = async () => {
     trackEvent("cta_click", { location: "article_share", channel: "copy_link" });
-    try {
-      await navigator.clipboard.writeText(getShareUrl());
+    if (await copyToClipboard(getShareUrl())) {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Clipboard API unavailable in restricted contexts.
     }
   };
 

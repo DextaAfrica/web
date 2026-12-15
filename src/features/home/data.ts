@@ -95,7 +95,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦35M",
     image: "/images/home/property-lennox.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/projects/origin-prime" as Route,
   },
   {
     id: "d-gardens",
@@ -105,7 +105,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦12M",
     image: "/images/home/property-lodge.png",
     imageClass: "object-[50%_62%]",
-    href: "/book-inspection",
+    href: "/projects/olumo-county" as Route,
   },
 ];
 
@@ -114,25 +114,25 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     title: "Residential Development",
     description: "We create thoughtfully designed homes for modern living.",
     icon: "/images/home/icon-hospitality.svg",
-    href: "/book-inspection",
+    href: "/projects?category=apartments" as Route,
   },
   {
     title: "Hospitality Development",
     description: "We develop exceptional spaces for memorable guest experiences.",
     icon: "/images/home/icon-residential.svg",
-    href: "/book-inspection",
+    href: "/projects?category=land-resort" as Route,
   },
   {
     title: "Site & Service",
     description: "We provide serviced plots for seamless property development.",
     icon: "/images/home/icon-site-service.svg",
-    href: "/book-inspection",
+    href: "/projects?category=estates" as Route,
   },
   {
     title: "Mixed-Use Development",
     description: "We create integrated spaces to live, work and thrive.",
     icon: "/images/home/icon-mixed-use.svg",
-    href: "/book-inspection",
+    href: "/projects",
   },
 ];
 

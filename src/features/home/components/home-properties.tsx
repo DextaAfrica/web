@@ -83,6 +83,13 @@ export function HomeProperties() {
             <Reveal key={`${property.id}-${startIndex}`} delayMs={idx * 90}>
               <Link
                 href={property.href}
+                onClick={() =>
+                  trackEvent("property_card_click", {
+                    propertyId: property.id,
+                    propertyName: property.name,
+                    location: "home_properties",
+                  })
+                }
                 className="group flex flex-col overflow-hidden border border-transparent transition-colors duration-300 hover:border-border-subtle"
               >
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-surface-muted">

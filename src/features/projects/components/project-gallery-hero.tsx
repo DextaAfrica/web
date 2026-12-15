@@ -1,12 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { buttonVariants, Container, Eyebrow, Heading, Text } from "@/components/ui";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
+import { buildHref } from "@/lib/url";
 import type { ProjectDetail } from "../data";
 
 export function ProjectGalleryHero({ project }: { project: ProjectDetail }) {
@@ -140,7 +142,7 @@ export function ProjectGalleryHero({ project }: { project: ProjectDetail }) {
 
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <Link
-              href={ROUTES.BOOK_INSPECTION}
+              href={buildHref(ROUTES.BOOK_INSPECTION, { project: project.slug }) as Route}
               onClick={() =>
                 trackEvent("cta_click", {
                   location: "project_details_hero",

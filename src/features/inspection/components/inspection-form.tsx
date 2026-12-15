@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useEffect, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { Button, Field, Heading, Input, Select, Text, Textarea } from "@/components/ui";
 import { trackEvent } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
@@ -8,6 +9,12 @@ import { submitInspectionAction } from "../actions";
 import { INSPECTION_ATTENDEE_COUNTS, INSPECTION_PROJECTS, INSPECTION_TIME_SLOTS } from "../config";
 
 export function InspectionForm() {
+  const searchParams = useSearchParams();
+  const requestedProject = searchParams.get("project") ?? "";
+  const validInitialProject = INSPECTION_PROJECTS.some((item) => item.value === requestedProject)
+    ? requestedProject
+    : "";
+
   const [formKey, setFormKey] = useState(0);
   const [dismissedSuccess, setDismissedSuccess] = useState(false);
   const [state, action, isPending] = useActionState(submitInspectionAction, null);
@@ -123,7 +130,7 @@ export function InspectionForm() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             <Field label="Select a Project" required error={errors?.project}>
               {(a11y) => (
-                <Select {...a11y} name="project" defaultValue="" required>
+                <Select {...a11y} name="project" defaultValue={validInitialProject} required>
                   <option value="" disabled>
                     Select Project
                   </option>

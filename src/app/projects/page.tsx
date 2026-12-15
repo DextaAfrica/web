@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { PageShell } from "@/components/layout/page-shell";
 import { HomePress, HomeTestimonials } from "@/features/home";
 import { ProjectsConfidence, ProjectsGrid, ProjectsHero } from "@/features/projects";
@@ -14,7 +15,9 @@ export default function ProjectsPage() {
   return (
     <PageShell>
       <ProjectsHero />
-      <ProjectsGrid />
+      <Suspense fallback={<div className="min-h-160 bg-background" />}>
+        <ProjectsGrid />
+      </Suspense>
       <ProjectsConfidence />
       <HomeTestimonials />
       <HomePress />

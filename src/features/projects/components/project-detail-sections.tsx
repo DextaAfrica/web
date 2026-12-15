@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -13,6 +14,7 @@ import {
 } from "@/components/ui";
 import { staggerDelay } from "@/lib/motion";
 import { ROUTES } from "@/lib/routes";
+import { buildHref } from "@/lib/url";
 import type { ProjectDetail } from "../data";
 
 export function ProjectOverview({ project }: { project: ProjectDetail }) {
@@ -110,7 +112,7 @@ export function ProjectPricing({ project }: { project: ProjectDetail }) {
               ))}
 
               <Link
-                href={ROUTES.BOOK_INSPECTION}
+                href={buildHref(ROUTES.BOOK_INSPECTION, { project: project.slug }) as Route}
                 className={buttonVariants({
                   variant: "primary",
                   size: "md",

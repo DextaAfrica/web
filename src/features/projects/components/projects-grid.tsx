@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Container, Heading, Reveal, Section, SectionHeader } from "@/components/ui";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
@@ -17,7 +18,15 @@ const CATEGORY_TABS: { value: ProjectCategoryGroup; label: string }[] = [
 ];
 
 export function ProjectsGrid() {
-  const [selectedGroup, setSelectedGroup] = useState<ProjectCategoryGroup>("all");
+  const searchParams = useSearchParams();
+  const categoryParam = searchParams.get("category");
+  const initialGroup: ProjectCategoryGroup = CATEGORY_TABS.some(
+    (tab) => tab.value === categoryParam,
+  )
+    ? (categoryParam as ProjectCategoryGroup)
+    : "all";
+
+  const [selectedGroup, setSelectedGroup] = useState<ProjectCategoryGroup>(initialGroup);
 
   const visibleProjects =
     selectedGroup === "all"

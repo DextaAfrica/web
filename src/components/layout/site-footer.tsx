@@ -21,7 +21,7 @@ const COMPANY_LINKS = [
 
 const GET_STARTED_LINKS = [
   { label: "Book an Inspection", href: ROUTES.BOOK_INSPECTION },
-  { label: "Speak to an Advisor", href: ROUTES.PLAN_VISIT },
+  { label: "Speak to an Advisor", href: ROUTES.CONTACT },
   { label: "Explore Properties", href: ROUTES.PROPERTIES },
   { label: "Disclosure", href: ROUTES.FAQ },
 ] as const;
