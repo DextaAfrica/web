@@ -16,7 +16,7 @@ const COMPANY_LINKS = [
   { label: "Our Projects", href: ROUTES.PROPERTIES },
   { label: "About Dexta", href: ROUTES.ABOUT },
   { label: "Insights", href: ROUTES.INSIGHTS },
-  { label: "Contact", href: ROUTES.BOOK_INSPECTION },
+  { label: "Contact", href: ROUTES.CONTACT },
 ] as const;
 
 const GET_STARTED_LINKS = [

@@ -12,7 +12,7 @@ const NAV_LINKS = [
   { label: "Properties", href: ROUTES.PROPERTIES },
   { label: "About us", href: ROUTES.ABOUT },
   { label: "Insights", href: ROUTES.INSIGHTS },
-  { label: "Contact us", href: ROUTES.BOOK_INSPECTION },
+  { label: "Contact us", href: ROUTES.CONTACT },
 ] as const;
 
 export function SiteHeader() {

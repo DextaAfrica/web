@@ -4,6 +4,7 @@ export const ROUTES = {
   PROPERTIES: "/projects",
   ABOUT: "/about",
   INSIGHTS: "/insights",
+  CONTACT: "/contact",
   FAQ: { pathname: "/", hash: "faq" },
   INSPECTION_FORM: { pathname: "/book-inspection", hash: "inspection-form" },
   PLAN_VISIT: { pathname: "/book-inspection", hash: "plan-visit" },
