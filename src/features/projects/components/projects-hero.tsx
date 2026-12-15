@@ -5,7 +5,7 @@ import { ROUTES } from "@/lib/routes";
 
 export function ProjectsHero() {
   return (
-    <section className="relative flex min-h-[min(86dvh,780px)] items-center overflow-hidden bg-surface-dark py-20 text-text-inverse sm:py-28 lg:py-32">
+    <section className="relative flex items-center overflow-hidden bg-surface-dark py-14 text-text-inverse sm:py-20 lg:min-h-170 lg:py-24">
       <Image
         src="/images/inspection/africa-dot-map.png"
         alt=""

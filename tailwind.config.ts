@@ -10,7 +10,6 @@ const config: Config = {
       fontSize: theme.fontSize,
       borderRadius: theme.borderRadius,
       boxShadow: theme.boxShadow,
-      spacing: theme.spacing,
     },
   },
 };
