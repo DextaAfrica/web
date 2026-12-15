@@ -4,7 +4,7 @@ import { inspectionSchema } from "./schema";
 describe("inspectionSchema", () => {
   it("accepts a complete valid inspection request", () => {
     const parsed = inspectionSchema.safeParse({
-      project: "dexta-residences-lekki",
+      project: "d-lodge",
       preferredDate: "2026-12-20",
       preferredTime: "11:00",
       attendees: "2",
@@ -32,7 +32,7 @@ describe("inspectionSchema", () => {
 
   it("rejects bot submissions filling the honeypot field", () => {
     const parsed = inspectionSchema.safeParse({
-      project: "dexta-residences-lekki",
+      project: "d-lodge",
       preferredDate: "2026-12-20",
       preferredTime: "11:00",
       attendees: "1",

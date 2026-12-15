@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { FEATURED_PROPERTIES } from "../data";
 
@@ -17,10 +18,12 @@ export function HomeProperties() {
   ];
 
   const handlePrev = () => {
+    trackEvent("carousel_navigate", { section: "home_properties", direction: "prev" });
     setStartIndex((prev) => (prev - 1 + total) % total);
   };
 
   const handleNext = () => {
+    trackEvent("carousel_navigate", { section: "home_properties", direction: "next" });
     setStartIndex((prev) => (prev + 1) % total);
   };
 
@@ -80,6 +83,13 @@ export function HomeProperties() {
             <Reveal key={`${property.id}-${startIndex}`} delayMs={idx * 90}>
               <Link
                 href={property.href}
+                onClick={() =>
+                  trackEvent("property_card_click", {
+                    propertyId: property.id,
+                    propertyName: property.name,
+                    location: "home_properties",
+                  })
+                }
                 className="group flex flex-col overflow-hidden border border-transparent transition-colors duration-300 hover:border-border-subtle"
               >
                 <div className="relative aspect-4/3 w-full overflow-hidden bg-surface-muted">

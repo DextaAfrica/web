@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
 import { INSPECTION_CONTACT } from "../config";
 import { InspectionForm } from "./inspection-form";
@@ -96,7 +97,9 @@ export function InspectionBooking() {
           </Reveal>
 
           <Reveal delayMs={100} className="lg:col-span-7">
-            <InspectionForm />
+            <Suspense fallback={<div className="min-h-120 bg-surface-muted p-5 sm:p-8 lg:p-12" />}>
+              <InspectionForm />
+            </Suspense>
           </Reveal>
         </div>
       </Container>

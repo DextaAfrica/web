@@ -75,7 +75,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦20M",
     image: "/images/home/property-lennox.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/projects/d-lennox" as Route,
   },
   {
     id: "d-lodge",
@@ -85,7 +85,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦20M",
     image: "/images/home/property-lodge.png",
     imageClass: "object-[50%_62%]",
-    href: "/book-inspection",
+    href: "/projects/d-lodge" as Route,
   },
   {
     id: "d-court",
@@ -95,7 +95,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦35M",
     image: "/images/home/property-lennox.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/projects/origin-prime" as Route,
   },
   {
     id: "d-gardens",
@@ -105,7 +105,7 @@ export const FEATURED_PROPERTIES: PropertyListing[] = [
     price: "₦12M",
     image: "/images/home/property-lodge.png",
     imageClass: "object-[50%_62%]",
-    href: "/book-inspection",
+    href: "/projects/olumo-county" as Route,
   },
 ];
 
@@ -114,25 +114,25 @@ export const EXPERTISE_ITEMS: ExpertiseItem[] = [
     title: "Residential Development",
     description: "We create thoughtfully designed homes for modern living.",
     icon: "/images/home/icon-hospitality.svg",
-    href: "/book-inspection",
+    href: "/projects?category=apartments" as Route,
   },
   {
     title: "Hospitality Development",
     description: "We develop exceptional spaces for memorable guest experiences.",
     icon: "/images/home/icon-residential.svg",
-    href: "/book-inspection",
+    href: "/projects?category=land-resort" as Route,
   },
   {
     title: "Site & Service",
     description: "We provide serviced plots for seamless property development.",
     icon: "/images/home/icon-site-service.svg",
-    href: "/book-inspection",
+    href: "/projects?category=estates" as Route,
   },
   {
     title: "Mixed-Use Development",
     description: "We create integrated spaces to live, work and thrive.",
     icon: "/images/home/icon-mixed-use.svg",
-    href: "/book-inspection",
+    href: "/projects",
   },
 ];
 
@@ -186,7 +186,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     date: "3 Nov 2026",
     image: "/images/home/insight-1.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/insights/how-to-buy-property-in-nigeria" as Route,
   },
   {
     id: "designing-modern-living",
@@ -199,7 +199,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     date: "27 Oct 2026",
     image: "/images/home/insight-2.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/insights/designing-for-modern-living" as Route,
   },
   {
     id: "follow-the-roads",
@@ -212,7 +212,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     date: "16 Oct 2026",
     image: "/images/home/insight-3.png",
     imageClass: "object-[50%_25%]",
-    href: "/book-inspection",
+    href: "/insights/follow-the-roads-property-demand" as Route,
   },
 ];
 

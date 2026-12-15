@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { buttonVariants, Container, Eyebrow, Heading, Text } from "@/components/ui";
+import {
+  AnimatedCounter,
+  buttonVariants,
+  Container,
+  Eyebrow,
+  Heading,
+  Text,
+} from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 import { HERO_METRICS } from "../data";
 
@@ -40,14 +48,16 @@ export function HomeHero() {
             <div>
               <Eyebrow className="animate-hero-in inline-block">Dexta Africa Real Estate</Eyebrow>
 
-              <h1
+              <Heading
+                as="h1"
+                size="hero"
                 style={{ animationDelay: "80ms" }}
-                className="animate-hero-in mt-4 font-display text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.02em] text-text-inverse"
+                className="animate-hero-in mt-4 text-text-inverse"
               >
                 Live. Invest.
                 <br />
                 Build a Legacy.
-              </h1>
+              </Heading>
 
               <Text
                 style={{ animationDelay: "140ms" }}
@@ -64,12 +74,18 @@ export function HomeHero() {
               >
                 <Link
                   href={ROUTES.PROPERTIES}
+                  onClick={() =>
+                    trackEvent("cta_click", { location: "home_hero", label: "View Our Projects" })
+                  }
                   className={buttonVariants({ variant: "primary", size: "md" })}
                 >
                   View Our Projects
                 </Link>
                 <Link
                   href={ROUTES.BOOK_INSPECTION}
+                  onClick={() =>
+                    trackEvent("cta_click", { location: "home_hero", label: "Or Contact Sales" })
+                  }
                   className="text-body-md font-medium text-text-inverse transition-opacity hover:opacity-75"
                 >
                   Or Contact Sales
@@ -84,11 +100,12 @@ export function HomeHero() {
               {HERO_METRICS.map((metric) => (
                 <div
                   key={metric.label}
-                  className={`flex flex-col gap-2 px-4 py-6 sm:px-7 sm:py-8 ${metric.surfaceClass}`}
+                  className={`flex flex-col gap-1.5 px-3 py-4 sm:gap-2 sm:px-7 sm:py-8 ${metric.surfaceClass}`}
                 >
-                  <span className="font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.01em] text-text-inverse">
-                    {metric.value}
-                  </span>
+                  <AnimatedCounter
+                    value={metric.value}
+                    className="font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.01em] text-text-inverse"
+                  />
                   <span className="text-caption leading-5.5 text-text-onDarkMuted sm:text-body-sm">
                     {metric.label}
                   </span>
@@ -114,7 +131,7 @@ export function HomeHero() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[#0b0b0b]/60"
+                className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-[#0b0b0b]/60"
               />
 
               <span

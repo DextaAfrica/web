@@ -7,6 +7,7 @@ export interface ActionLinkProps {
   href: Route | { pathname: string; hash?: string } | string;
   children: ReactNode;
   external?: boolean | undefined;
+  onClick?: (() => void) | undefined;
   className?: string | undefined;
 }
 
@@ -19,7 +20,13 @@ const ARROW_CLASSES =
 /**
  * Standardized editorial CTA link with animated diagonal arrow.
  */
-export function ActionLink({ href, children, external = false, className }: ActionLinkProps) {
+export function ActionLink({
+  href,
+  children,
+  external = false,
+  onClick,
+  className,
+}: ActionLinkProps) {
   const content = (
     <>
       <span>{children}</span>
@@ -47,6 +54,7 @@ export function ActionLink({ href, children, external = false, className }: Acti
           href={strHref}
           target={external ? "_blank" : undefined}
           rel={external ? "noopener noreferrer" : undefined}
+          onClick={onClick}
           className={cn(LINK_CLASSES, className)}
         >
           {content}
@@ -56,7 +64,11 @@ export function ActionLink({ href, children, external = false, className }: Acti
   }
 
   return (
-    <Link href={href as Route} className={cn(LINK_CLASSES, className)}>
+    <Link
+      href={href as Route}
+      {...(onClick ? { onClick } : {})}
+      className={cn(LINK_CLASSES, className)}
+    >
       {content}
     </Link>
   );

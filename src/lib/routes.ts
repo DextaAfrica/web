@@ -1,9 +1,10 @@
 export const ROUTES = {
   HOME: "/",
   BOOK_INSPECTION: "/book-inspection",
-  PROPERTIES: { pathname: "/", hash: "properties" },
+  PROPERTIES: "/projects",
   ABOUT: "/about",
-  INSIGHTS: { pathname: "/", hash: "insights" },
+  INSIGHTS: "/insights",
+  CONTACT: "/contact",
   FAQ: { pathname: "/", hash: "faq" },
   INSPECTION_FORM: { pathname: "/book-inspection", hash: "inspection-form" },
   PLAN_VISIT: { pathname: "/book-inspection", hash: "plan-visit" },

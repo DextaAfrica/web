@@ -30,25 +30,25 @@ export function PageHero({ eyebrow, title, description, action }: PageHeroProps)
 
         <Heading
           as="h1"
-          size="display-lg"
-          style={{ animationDelay: "90ms" }}
-          className="animate-hero-in mt-4 font-medium tracking-[-0.02em] text-text-inverse"
+          size="hero"
+          style={{ animationDelay: "80ms" }}
+          className="animate-hero-in mt-4 text-text-inverse"
         >
           {title}
         </Heading>
 
         <Text
-          style={{ animationDelay: "180ms" }}
+          style={{ animationDelay: "140ms" }}
           variant="lead"
-          className="animate-hero-in mt-6 max-w-162.5 text-text-onDarkMuted sm:mt-7"
+          className="animate-hero-in mt-5 max-w-xl text-text-onDarkMuted"
         >
           {description}
         </Text>
 
         {action && (
           <div
-            style={{ animationDelay: "260ms" }}
-            className="animate-hero-in mt-9 w-full sm:mt-11 sm:w-auto"
+            style={{ animationDelay: "200ms" }}
+            className="animate-hero-in mt-8 w-full sm:mt-10 sm:w-auto"
           >
             {action}
           </div>

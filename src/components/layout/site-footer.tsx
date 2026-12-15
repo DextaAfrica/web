@@ -16,12 +16,12 @@ const COMPANY_LINKS = [
   { label: "Our Projects", href: ROUTES.PROPERTIES },
   { label: "About Dexta", href: ROUTES.ABOUT },
   { label: "Insights", href: ROUTES.INSIGHTS },
-  { label: "Contact", href: ROUTES.BOOK_INSPECTION },
+  { label: "Contact", href: ROUTES.CONTACT },
 ] as const;
 
 const GET_STARTED_LINKS = [
   { label: "Book an Inspection", href: ROUTES.BOOK_INSPECTION },
-  { label: "Speak to an Advisor", href: ROUTES.PLAN_VISIT },
+  { label: "Speak to an Advisor", href: ROUTES.CONTACT },
   { label: "Explore Properties", href: ROUTES.PROPERTIES },
   { label: "Disclosure", href: ROUTES.FAQ },
 ] as const;

@@ -5,7 +5,7 @@ import { ROUTES } from "@/lib/routes";
 
 export function AboutHero() {
   return (
-    <section className="relative flex min-h-[min(86dvh,780px)] items-center overflow-hidden bg-surface-dark py-20 text-text-inverse sm:py-28 lg:py-32">
+    <section className="relative flex items-center overflow-hidden bg-surface-dark py-14 text-text-inverse sm:py-20 lg:min-h-170 lg:py-24">
       <Image
         src="/images/inspection/africa-dot-map.png"
         alt=""
@@ -23,9 +23,9 @@ export function AboutHero() {
 
             <Heading
               as="h1"
-              size="display-xl"
-              style={{ animationDelay: "90ms" }}
-              className="animate-hero-in mt-4 font-medium tracking-[-0.02em] text-text-inverse"
+              size="hero"
+              style={{ animationDelay: "80ms" }}
+              className="animate-hero-in mt-4 text-text-inverse"
             >
               Building Places.
               <br />
@@ -33,17 +33,17 @@ export function AboutHero() {
             </Heading>
 
             <Text
-              style={{ animationDelay: "180ms" }}
+              style={{ animationDelay: "140ms" }}
               variant="lead"
-              className="animate-hero-in mt-6 max-w-128 text-text-onDarkMuted sm:mt-7"
+              className="animate-hero-in mt-5 max-w-lg text-text-onDarkMuted"
             >
               Explore our residential, land and hospitality developments. Discover opportunities to
               build, own a home or invest in property.
             </Text>
 
             <div
-              style={{ animationDelay: "260ms" }}
-              className="animate-hero-in mt-9 flex w-full flex-col gap-3 sm:mt-11 sm:w-auto sm:flex-row sm:items-center"
+              style={{ animationDelay: "200ms" }}
+              className="animate-hero-in mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center"
             >
               <Link
                 href={ROUTES.PROPERTIES}
@@ -80,7 +80,7 @@ export function AboutHero() {
               />
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/35 via-transparent to-transparent"
+                className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/35 via-transparent to-transparent"
               />
             </div>
           </div>

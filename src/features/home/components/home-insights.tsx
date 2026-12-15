@@ -1,6 +1,9 @@
+"use client";
+
 import Image from "next/image";
 import Link from "next/link";
 import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
 import { INSIGHT_ARTICLES } from "../data";
@@ -22,7 +25,13 @@ export function HomeInsights() {
               </Text>
             </div>
 
-            <ActionLink href={ROUTES.BOOK_INSPECTION} className="shrink-0">
+            <ActionLink
+              href={ROUTES.INSIGHTS}
+              onClick={() =>
+                trackEvent("cta_click", { location: "home_insights", label: "View all insights" })
+              }
+              className="shrink-0"
+            >
               View all insights
             </ActionLink>
           </div>
@@ -33,6 +42,9 @@ export function HomeInsights() {
             <Reveal key={article.id} delayMs={idx * 90} className="flex">
               <Link
                 href={article.href}
+                onClick={() =>
+                  trackEvent("cta_click", { location: "home_insights", label: article.title })
+                }
                 className="group flex flex-1 flex-col border border-transparent bg-surface-muted transition-all duration-300 hover:-translate-y-1 hover:border-border-subtle"
               >
                 <div className="relative h-64 w-full overflow-hidden bg-surface-subtle sm:h-79">
