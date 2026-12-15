@@ -6,8 +6,23 @@ import { LEAD_INSIGHT, SECONDARY_INSIGHTS } from "../data";
 
 export function InsightsFeatured() {
   return (
-    <Section surface="white" spacing="md">
+    <Section surface="white" spacing="md" className="pt-12 sm:pt-16 lg:pt-20">
       <Container>
+        <div className="animate-hero-in mb-10 flex flex-col gap-4 border-b border-border-subtle pb-10 lg:mb-14 lg:flex-row lg:items-end lg:justify-between">
+          <div>
+            <Eyebrow>Insights</Eyebrow>
+            <Heading as="h1" size="hero" className="mt-4">
+              Make Better
+              <br />
+              Property Decisions.
+            </Heading>
+          </div>
+          <Text variant="lead" className="max-w-md">
+            Real estate guides, infrastructure intelligence, and legal perspectives shaping property
+            ownership across Nigeria.
+          </Text>
+        </div>
+
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Lead Editorial Story */}
           <Reveal className="flex lg:col-span-7">

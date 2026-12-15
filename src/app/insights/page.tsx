@@ -1,4 +1,3 @@
-import { PageHero } from "@/components/layout/page-hero";
 import { PageShell } from "@/components/layout/page-shell";
 import { InsightsArchive, InsightsFeatured } from "@/features/insights";
 import { constructMetadata } from "@/lib/seo";
@@ -13,17 +12,6 @@ export const metadata = constructMetadata({
 export default function InsightsPage() {
   return (
     <PageShell>
-      <PageHero
-        eyebrow="Insights"
-        title={
-          <>
-            Make Better
-            <br />
-            Property Decisions.
-          </>
-        }
-        description="Stay informed with real estate guides, infrastructure analysis, legal title breakdowns, and perspectives shaping property ownership across Nigeria."
-      />
       <InsightsFeatured />
       <InsightsArchive />
     </PageShell>

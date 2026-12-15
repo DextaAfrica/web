@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { INSIGHT_SLUGS } from "@/features/insights/data";
 import { PROJECT_SLUGS } from "@/features/projects/data";
 import { env } from "@/lib/env";
 
@@ -9,6 +10,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: now,
     changeFrequency: "weekly",
     priority: 0.85,
+  }));
+  const insightRoutes: MetadataRoute.Sitemap = INSIGHT_SLUGS.map((slug) => ({
+    url: `${env.NEXT_PUBLIC_SITE_URL}/insights/${slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.75,
   }));
 
   return [
@@ -37,6 +44,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 0.8,
     },
+    ...insightRoutes,
     {
       url: `${env.NEXT_PUBLIC_SITE_URL}/book-inspection`,
       lastModified: now,

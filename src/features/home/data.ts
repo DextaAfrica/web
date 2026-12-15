@@ -186,7 +186,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     date: "3 Nov 2026",
     image: "/images/home/insight-1.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/insights/how-to-buy-property-in-nigeria" as Route,
   },
   {
     id: "designing-modern-living",
@@ -199,7 +199,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     date: "27 Oct 2026",
     image: "/images/home/insight-2.png",
     imageClass: "object-center",
-    href: "/book-inspection",
+    href: "/insights/designing-for-modern-living" as Route,
   },
   {
     id: "follow-the-roads",
@@ -212,7 +212,7 @@ export const INSIGHT_ARTICLES: InsightArticle[] = [
     date: "16 Oct 2026",
     image: "/images/home/insight-3.png",
     imageClass: "object-[50%_25%]",
-    href: "/book-inspection",
+    href: "/insights/follow-the-roads-property-demand" as Route,
   },
 ];
 
