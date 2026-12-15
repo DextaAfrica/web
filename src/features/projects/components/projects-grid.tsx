@@ -90,7 +90,7 @@ export function ProjectsGrid() {
                 />
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/45 via-black/15 to-black/85"
+                  className="pointer-events-none absolute inset-0 bg-linear-to-b from-black/45 via-black/15 to-black/85"
                 />
 
                 <div className="relative z-10 flex items-center justify-between gap-4">

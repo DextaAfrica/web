@@ -131,7 +131,7 @@ export function HomeHero() {
               />
               <div
                 aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-b from-transparent from-45% to-[#0b0b0b]/60"
+                className="absolute inset-0 bg-linear-to-b from-transparent from-45% to-[#0b0b0b]/60"
               />
 
               <span
