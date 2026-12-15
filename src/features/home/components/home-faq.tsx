@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ActionLink, Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 import { HOME_FAQS } from "../data";
 
@@ -41,7 +42,11 @@ export function HomeFaq() {
                   <button
                     type="button"
                     aria-expanded={isOpen}
-                    onClick={() => setOpenId(isOpen ? null : item.id)}
+                    onClick={() => {
+                      const nextOpen = isOpen ? null : item.id;
+                      setOpenId(nextOpen);
+                      trackEvent("faq_toggle", { faqId: item.id, expanded: nextOpen !== null });
+                    }}
                     className="group flex w-full cursor-pointer items-center justify-between gap-6 px-4 py-6 text-left sm:px-6"
                   >
                     <span className="font-display text-heading-sm font-medium text-text-primary transition-colors group-hover:text-brand-primary">

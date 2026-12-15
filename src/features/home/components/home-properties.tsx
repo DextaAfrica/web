@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Container, Eyebrow, Heading, Reveal, Section, Text } from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { FEATURED_PROPERTIES } from "../data";
 
@@ -17,10 +18,12 @@ export function HomeProperties() {
   ];
 
   const handlePrev = () => {
+    trackEvent("carousel_navigate", { section: "home_properties", direction: "prev" });
     setStartIndex((prev) => (prev - 1 + total) % total);
   };
 
   const handleNext = () => {
+    trackEvent("carousel_navigate", { section: "home_properties", direction: "next" });
     setStartIndex((prev) => (prev + 1) % total);
   };
 

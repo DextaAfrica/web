@@ -3,7 +3,15 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { buttonVariants, Container, Eyebrow, Heading, Text } from "@/components/ui";
+import {
+  AnimatedCounter,
+  buttonVariants,
+  Container,
+  Eyebrow,
+  Heading,
+  Text,
+} from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { ROUTES } from "@/lib/routes";
 import { HERO_METRICS } from "../data";
 
@@ -64,12 +72,18 @@ export function HomeHero() {
               >
                 <Link
                   href={ROUTES.PROPERTIES}
+                  onClick={() =>
+                    trackEvent("cta_click", { location: "home_hero", label: "View Our Projects" })
+                  }
                   className={buttonVariants({ variant: "primary", size: "md" })}
                 >
                   View Our Projects
                 </Link>
                 <Link
                   href={ROUTES.BOOK_INSPECTION}
+                  onClick={() =>
+                    trackEvent("cta_click", { location: "home_hero", label: "Or Contact Sales" })
+                  }
                   className="text-body-md font-medium text-text-inverse transition-opacity hover:opacity-75"
                 >
                   Or Contact Sales
@@ -86,9 +100,10 @@ export function HomeHero() {
                   key={metric.label}
                   className={`flex flex-col gap-2 px-4 py-6 sm:px-7 sm:py-8 ${metric.surfaceClass}`}
                 >
-                  <span className="font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.01em] text-text-inverse">
-                    {metric.value}
-                  </span>
+                  <AnimatedCounter
+                    value={metric.value}
+                    className="font-display text-[clamp(1.625rem,3vw,2.5rem)] leading-[1.1] font-medium tracking-[-0.01em] text-text-inverse"
+                  />
                   <span className="text-caption leading-5.5 text-text-onDarkMuted sm:text-body-sm">
                     {metric.label}
                   </span>

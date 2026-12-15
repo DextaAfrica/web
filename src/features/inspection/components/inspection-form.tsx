@@ -1,7 +1,8 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 import { Button, Field, Heading, Input, Select, Text, Textarea } from "@/components/ui";
+import { trackEvent } from "@/lib/analytics";
 import { formatDate } from "@/lib/format";
 import { submitInspectionAction } from "../actions";
 import { INSPECTION_ATTENDEE_COUNTS, INSPECTION_PROJECTS, INSPECTION_TIME_SLOTS } from "../config";
@@ -13,6 +14,14 @@ export function InspectionForm() {
 
   const errors = state && !state.ok ? state.fieldErrors : undefined;
   const showSuccess = Boolean(state?.ok && !dismissedSuccess);
+
+  useEffect(() => {
+    if (state?.ok) {
+      trackEvent("inspection_form_submit", {
+        project: state.data.projectLabel,
+      });
+    }
+  }, [state]);
 
   if (showSuccess && state?.ok) {
     return (

@@ -1,7 +1,7 @@
 export const ROUTES = {
   HOME: "/",
   BOOK_INSPECTION: "/book-inspection",
-  PROPERTIES: { pathname: "/", hash: "properties" },
+  PROPERTIES: "/projects",
   ABOUT: "/about",
   INSIGHTS: { pathname: "/", hash: "insights" },
   FAQ: { pathname: "/", hash: "faq" },

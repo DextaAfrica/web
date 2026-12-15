@@ -4,6 +4,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
 import { Container, Heading, Reveal, Section, SectionHeader, Text } from "@/components/ui";
 import { useScrollProgress } from "@/hooks/use-scroll-progress";
+import { trackEvent } from "@/lib/analytics";
 import { TESTIMONIALS } from "../data";
 
 function ScrollRevealQuote({ quote, activeId }: { quote: string; activeId: string }) {
@@ -47,8 +48,14 @@ export function HomeTestimonials() {
   const active = TESTIMONIALS[index % total]!;
   const fullQuote = `${active.leadQuote} ${active.mutedQuote}`;
 
-  const handlePrev = () => setIndex((prev) => (prev - 1 + total) % total);
-  const handleNext = () => setIndex((prev) => (prev + 1) % total);
+  const handlePrev = () => {
+    trackEvent("testimonial_navigate", { direction: "prev" });
+    setIndex((prev) => (prev - 1 + total) % total);
+  };
+  const handleNext = () => {
+    trackEvent("testimonial_navigate", { direction: "next" });
+    setIndex((prev) => (prev + 1) % total);
+  };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLDivElement>) => {
     if (event.key === "ArrowLeft") {
