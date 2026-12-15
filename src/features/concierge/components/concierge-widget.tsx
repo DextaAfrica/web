@@ -1,10 +1,12 @@
 "use client";
 
 import type { Route } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { INSPECTION_CONTACT } from "@/features/inspection/config";
+import { PROJECT_LISTINGS } from "@/features/projects/data";
 import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
@@ -23,6 +25,8 @@ const INITIAL_SUGGESTIONS = [
   "How do payment plans work?",
   "Speak with an advisor",
 ];
+
+const FEATURED_DEVELOPMENTS = PROJECT_LISTINGS.slice(0, 4);
 
 function SparkleIcon({ className }: { className?: string }) {
   return (
@@ -75,6 +79,82 @@ function HeadsetIcon({ className }: { className?: string }) {
       <path d="M4 13v-1a8 8 0 0 1 16 0v1" />
       <path d="M4 13a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h2v-6H4zM20 13h-2v6h2a2 2 0 0 0 2-2v-2a2 2 0 0 0-2-2z" />
       <path d="M18 19a3 3 0 0 1-3 3h-3" />
+    </svg>
+  );
+}
+
+function BuildingIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 21h18" />
+      <path d="M5 21V7l8-4v18" />
+      <path d="M19 21V11l-6-4" />
+      <path d="M9 9v.01M9 12v.01M9 15v.01M9 18v.01" />
+    </svg>
+  );
+}
+
+function CalendarIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="18" rx="2" />
+      <path d="M16 2v4M8 2v4M3 10h18" />
+    </svg>
+  );
+}
+
+function WalletIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" />
+      <path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" />
+    </svg>
+  );
+}
+
+function RefreshIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.8}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M3 12a9 9 0 0 1 15-6.7L21 8" />
+      <path d="M21 3v5h-5" />
+      <path d="M21 12a9 9 0 0 1-15 6.7L3 16" />
+      <path d="M3 21v-5h5" />
     </svg>
   );
 }
@@ -188,13 +268,7 @@ export function ConciergeWidget() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"assistant" | "support">("assistant");
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    {
-      id: "welcome",
-      role: "assistant",
-      text: "Welcome to Dexta Africa. Ask me about our active residential developments, site inspections, pricing plans, or connect directly with our advisory desk.",
-    },
-  ]);
+  const [messages, setMessages] = useState<ChatMessage[]>([]);
   const [suggestions, setSuggestions] = useState<string[]>(INITIAL_SUGGESTIONS);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -205,7 +279,13 @@ export function ConciergeWidget() {
     if (scrollRef.current) {
       scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
     }
-  }, [messages, open, tab]);
+  }, [messages, open, tab, isLoading]);
+
+  function resetConversation() {
+    setMessages([]);
+    setSuggestions(INITIAL_SUGGESTIONS);
+    setInput("");
+  }
 
   async function sendMessage(text: string) {
     const trimmed = text.trim();
@@ -265,57 +345,74 @@ export function ConciergeWidget() {
     }
   }
 
+  const hasStartedChat = messages.length > 0;
+
   return (
     <>
       {open ? (
         <section
           aria-label="Dexta Africa Virtual Assistant and Customer Support"
-          className="animate-chat-pop fixed inset-x-3 bottom-20 z-50 flex max-h-[calc(100dvh-6.5rem)] flex-col overflow-hidden rounded-2xl border border-black/10 bg-white shadow-[0_24px_60px_rgba(0,0,0,0.22)] sm:inset-x-auto sm:right-7 sm:bottom-24 sm:h-136 sm:w-98"
+          className="animate-chat-pop fixed inset-x-2.5 bottom-19 z-50 flex max-h-[calc(100dvh-5.75rem)] min-h-0 flex-col overflow-hidden rounded-2xl border border-black/12 bg-[#f6f5f2] shadow-[0_28px_70px_rgba(0,0,0,0.28)] sm:inset-x-auto sm:right-7 sm:bottom-24 sm:h-[min(36rem,calc(100dvh-7.5rem))] sm:w-104"
         >
           {/* Header */}
-          <div className="bg-linear-to-br from-[#0b0b0b] via-[#151515] to-[#260909] px-4 pt-4 pb-3.5 text-white sm:px-5">
+          <div className="shrink-0 bg-linear-to-br from-[#0a0a0a] via-[#141414] to-[#2a0909] px-3.5 pt-3.5 pb-3 text-white sm:px-5 sm:pt-4 sm:pb-3.5">
             <div className="flex items-start justify-between gap-3">
-              <div className="flex items-center gap-3">
-                <div className="relative flex size-10 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur-sm">
-                  <SparkleIcon className="text-accent size-5" />
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="relative flex size-9 shrink-0 items-center justify-center rounded-xl bg-white/10 ring-1 ring-white/15 backdrop-blur-sm sm:size-10">
+                  <SparkleIcon className="text-accent size-4.5 sm:size-5" />
                   <span className="absolute -right-0.5 -bottom-0.5 size-2.5 rounded-full bg-emerald-400 ring-2 ring-[#111]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <p className="text-body-sm font-semibold text-white">Dexta Concierge</p>
+                    <p className="text-body-sm font-semibold tracking-tight text-white">
+                      Dexta Assistant
+                    </p>
                     <span className="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-medium text-emerald-300 ring-1 ring-emerald-400/25">
                       Online
                     </span>
                   </div>
                   <p className="mt-0.5 text-caption text-white/65">
-                    AI Property Advisor &amp; Support Desk
+                    Virtual Property Advisor &amp; Support
                   </p>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={() => setOpen(false)}
-                aria-label="Close virtual assistant"
-                className="flex size-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
-              >
-                <CloseIcon className="size-4" />
-              </button>
+              <div className="flex items-center gap-1">
+                {hasStartedChat && tab === "assistant" ? (
+                  <button
+                    type="button"
+                    onClick={resetConversation}
+                    aria-label="Start new conversation"
+                    title="Start new conversation"
+                    className="flex size-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                  >
+                    <RefreshIcon className="size-3.5" />
+                  </button>
+                ) : null}
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  aria-label="Close virtual assistant"
+                  className="flex size-8 items-center justify-center rounded-full text-white/70 transition-colors hover:bg-white/10 hover:text-white"
+                >
+                  <CloseIcon className="size-4" />
+                </button>
+              </div>
             </div>
 
             {/* Mode Switcher */}
-            <div className="mt-3.5 grid grid-cols-2 gap-1 rounded-xl bg-white/8 p-1">
+            <div className="mt-3 grid grid-cols-2 gap-1 rounded-xl bg-white/8 p-1 sm:mt-3.5">
               <button
                 type="button"
                 onClick={() => setTab("assistant")}
                 className={cn(
-                  "flex items-center justify-center gap-1.5 rounded-lg py-2 text-caption font-medium transition-all",
+                  "flex items-center justify-center gap-1.5 rounded-lg py-1.5 text-caption font-medium transition-all sm:py-2",
                   tab === "assistant"
                     ? "bg-white text-[#111] shadow-sm"
                     : "text-white/75 hover:text-white",
                 )}
               >
                 <SparkleIcon className="size-3.5" />
-                <span>AI Concierge</span>
+                <span>AI Assistant</span>
               </button>
               <button
                 type="button"
@@ -343,123 +440,266 @@ export function ConciergeWidget() {
             <>
               <div
                 ref={scrollRef}
-                className="flex-1 space-y-3.5 overflow-y-auto overscroll-contain bg-[#fafaf9] px-4 py-4"
+                className="min-h-0 flex-1 space-y-4 overflow-y-auto overscroll-contain px-3.5 py-3.5 sm:px-4 sm:py-4"
               >
-                {messages.map((msg) => (
-                  <div
-                    key={msg.id}
-                    className={cn(
-                      "flex items-end gap-2",
-                      msg.role === "user" ? "justify-end" : "justify-start",
-                    )}
-                  >
-                    {msg.role === "assistant" ? (
-                      <span className="mb-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#111] text-white">
-                        <SparkleIcon className="text-accent size-3.5" />
-                      </span>
+                {!hasStartedChat ? (
+                  <div className="animate-msg-in space-y-4">
+                    {/* Editorial Welcome Hero Card */}
+                    <div className="rounded-2xl border border-black/8 bg-white p-4 shadow-xs">
+                      <p className="text-accent text-[11px] font-semibold tracking-[0.14em] uppercase">
+                        Dexta Private Advisory
+                      </p>
+                      <h3 className="mt-1.5 text-lg leading-snug font-semibold tracking-tight text-[#111]">
+                        How can we help you move forward today?
+                      </h3>
+                      <p className="mt-1.5 text-caption leading-relaxed text-neutral-600">
+                        Explore active Lagos &amp; Ogun developments, review flexible payment plans,
+                        or schedule a private site inspection.
+                      </p>
+
+                      {/* 2x2 Action Grid */}
+                      <div className="mt-3.5 grid grid-cols-2 gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void sendMessage("View available properties")}
+                          className="group flex flex-col items-start rounded-xl border border-black/8 bg-[#fafaf9] p-2.5 text-left transition-all hover:border-black/20 hover:bg-white hover:shadow-xs active:scale-98"
+                        >
+                          <span className="bg-accent/10 text-accent flex size-7 items-center justify-center rounded-lg">
+                            <BuildingIcon className="size-3.5" />
+                          </span>
+                          <span className="mt-2 text-caption font-semibold text-[#111]">
+                            Properties
+                          </span>
+                          <span className="text-[11px] text-neutral-500">Active estates</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => void sendMessage("Book a site inspection")}
+                          className="group flex flex-col items-start rounded-xl border border-black/8 bg-[#fafaf9] p-2.5 text-left transition-all hover:border-black/20 hover:bg-white hover:shadow-xs active:scale-98"
+                        >
+                          <span className="flex size-7 items-center justify-center rounded-lg bg-neutral-900 text-white">
+                            <CalendarIcon className="size-3.5" />
+                          </span>
+                          <span className="mt-2 text-caption font-semibold text-[#111]">
+                            Book Visit
+                          </span>
+                          <span className="text-[11px] text-neutral-500">Private tour</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => void sendMessage("How do payment plans work?")}
+                          className="group flex flex-col items-start rounded-xl border border-black/8 bg-[#fafaf9] p-2.5 text-left transition-all hover:border-black/20 hover:bg-white hover:shadow-xs active:scale-98"
+                        >
+                          <span className="flex size-7 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+                            <WalletIcon className="size-3.5" />
+                          </span>
+                          <span className="mt-2 text-caption font-semibold text-[#111]">
+                            Payment Plans
+                          </span>
+                          <span className="text-[11px] text-neutral-500">Flexible milestones</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => setTab("support")}
+                          className="group flex flex-col items-start rounded-xl border border-black/8 bg-[#fafaf9] p-2.5 text-left transition-all hover:border-black/20 hover:bg-white hover:shadow-xs active:scale-98"
+                        >
+                          <span className="flex size-7 items-center justify-center rounded-lg bg-emerald-50 text-emerald-700">
+                            <HeadsetIcon className="size-3.5" />
+                          </span>
+                          <span className="mt-2 text-caption font-semibold text-[#111]">
+                            Live Advisor
+                          </span>
+                          <span className="text-[11px] text-neutral-500">WhatsApp &amp; call</span>
+                        </button>
+                      </div>
+                    </div>
+
+                    {/* Featured Developments Mini-Carousel */}
+                    <div>
+                      <div className="mb-2 flex items-center justify-between px-0.5">
+                        <p className="text-[11px] font-semibold tracking-[0.12em] text-neutral-500 uppercase">
+                          Featured Developments
+                        </p>
+                        <Link
+                          href={ROUTES.PROPERTIES}
+                          onClick={() => setOpen(false)}
+                          className="text-accent text-[11px] font-medium hover:underline"
+                        >
+                          View all
+                        </Link>
+                      </div>
+                      <div className="flex snap-x snap-mandatory gap-2.5 overflow-x-auto pb-1">
+                        {FEATURED_DEVELOPMENTS.map((project) => (
+                          <button
+                            key={project.id}
+                            type="button"
+                            onClick={() => void sendMessage(`Tell me about ${project.name}`)}
+                            className="group w-42 shrink-0 snap-start overflow-hidden rounded-xl border border-black/8 bg-white text-left shadow-xs transition-all hover:-translate-y-0.5 hover:border-black/20 hover:shadow-sm sm:w-46"
+                          >
+                            <div className="relative h-24 w-full overflow-hidden bg-neutral-200">
+                              <Image
+                                src={project.image}
+                                alt={project.name}
+                                fill
+                                sizes="184px"
+                                className="object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                              <span className="absolute top-2 left-2 rounded-full bg-black/75 px-2 py-0.5 text-[10px] font-medium text-white backdrop-blur-xs">
+                                From {project.price}
+                              </span>
+                            </div>
+                            <div className="p-2.5">
+                              <p className="truncate text-caption font-semibold text-[#111]">
+                                {project.name}
+                              </p>
+                              <p className="mt-0.5 truncate text-[11px] text-neutral-500">
+                                {project.location}
+                              </p>
+                              <p className="text-accent mt-1.5 inline-flex items-center gap-1 text-[11px] font-medium">
+                                <span>Ask advisor</span>
+                                <ArrowUpRightIcon className="size-3" />
+                              </p>
+                            </div>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    {messages.map((msg) => (
+                      <div
+                        key={msg.id}
+                        className={cn(
+                          "animate-msg-in flex items-end gap-2",
+                          msg.role === "user" ? "justify-end" : "justify-start",
+                        )}
+                      >
+                        {msg.role === "assistant" ? (
+                          <span className="mb-0.5 flex size-7 shrink-0 items-center justify-center rounded-full bg-[#111] text-white shadow-xs">
+                            <SparkleIcon className="text-accent size-3.5" />
+                          </span>
+                        ) : null}
+                        <div
+                          className={cn(
+                            "max-w-[84%] rounded-2xl px-3.5 py-2.5 text-body-sm leading-relaxed",
+                            msg.role === "user"
+                              ? "rounded-br-sm bg-linear-to-br from-[#e21b1b] to-[#b91414] text-white shadow-sm"
+                              : "rounded-bl-sm border border-black/8 bg-white text-[#1f1f1f] shadow-xs",
+                          )}
+                        >
+                          {msg.role === "assistant" ? (
+                            <p className="mb-1 text-[10px] font-semibold tracking-wider text-neutral-400 uppercase">
+                              Dexta AI
+                            </p>
+                          ) : null}
+                          <p>{msg.text}</p>
+                          {msg.action ? (
+                            msg.action.external ? (
+                              <a
+                                href={msg.action.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="hover:bg-accent mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#111] px-3 py-1.5 text-caption font-medium text-white transition-colors"
+                              >
+                                <span>{msg.action.label}</span>
+                                <ArrowUpRightIcon className="size-3.5" />
+                              </a>
+                            ) : (
+                              <Link
+                                href={msg.action.href as Route}
+                                onClick={() => setOpen(false)}
+                                className="hover:bg-accent mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-[#111] px-3 py-1.5 text-caption font-medium text-white transition-colors"
+                              >
+                                <span>{msg.action.label}</span>
+                                <ArrowUpRightIcon className="size-3.5" />
+                              </Link>
+                            )
+                          ) : null}
+                        </div>
+                      </div>
+                    ))}
+
+                    {isLoading ? (
+                      <div className="animate-msg-in flex items-end gap-2">
+                        <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#111] text-white shadow-xs">
+                          <SparkleIcon className="text-accent size-3.5" />
+                        </span>
+                        <div className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-black/8 bg-white px-4 py-3 shadow-xs">
+                          <span className="size-1.5 animate-bounce rounded-full bg-neutral-400" />
+                          <span className="size-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:140ms]" />
+                          <span className="size-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:280ms]" />
+                        </div>
+                      </div>
                     ) : null}
-                    <div
-                      className={cn(
-                        "max-w-[82%] rounded-2xl px-3.5 py-2.5 text-body-sm leading-relaxed shadow-xs",
-                        msg.role === "user"
-                          ? "bg-accent rounded-br-sm text-white"
-                          : "rounded-bl-sm border border-black/8 bg-white text-[#1f1f1f]",
-                      )}
+                  </div>
+                )}
+              </div>
+
+              {/* Follow-up suggestions bar once chat starts */}
+              {hasStartedChat ? (
+                <div className="flex gap-1.5 overflow-x-auto border-t border-black/8 bg-white px-3 py-2">
+                  {suggestions.map((suggestion) => (
+                    <button
+                      key={suggestion}
+                      type="button"
+                      onClick={() => void sendMessage(suggestion)}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/12 bg-[#fafaf9] px-3 py-1 text-caption text-[#222] transition-all hover:border-black/30 hover:bg-white active:scale-95"
                     >
-                      <p>{msg.text}</p>
-                      {msg.action ? (
-                        msg.action.external ? (
-                          <a
-                            href={msg.action.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="text-accent mt-2 inline-flex items-center gap-1 text-caption font-medium hover:underline"
-                          >
-                            <span>{msg.action.label}</span>
-                            <ArrowUpRightIcon className="size-3.5" />
-                          </a>
-                        ) : (
-                          <Link
-                            href={msg.action.href as Route}
-                            onClick={() => setOpen(false)}
-                            className="text-accent mt-2 inline-flex items-center gap-1 text-caption font-medium hover:underline"
-                          >
-                            <span>{msg.action.label}</span>
-                            <ArrowUpRightIcon className="size-3.5" />
-                          </Link>
-                        )
-                      ) : null}
-                    </div>
-                  </div>
-                ))}
+                      <SparkleIcon className="text-accent size-3" />
+                      <span>{suggestion}</span>
+                    </button>
+                  ))}
+                </div>
+              ) : null}
 
-                {isLoading ? (
-                  <div className="flex items-end gap-2">
-                    <span className="flex size-7 shrink-0 items-center justify-center rounded-full bg-[#111] text-white">
-                      <SparkleIcon className="text-accent size-3.5" />
-                    </span>
-                    <div className="inline-flex items-center gap-1.5 rounded-2xl rounded-bl-sm border border-black/8 bg-white px-4 py-3 shadow-xs">
-                      <span className="size-1.5 animate-bounce rounded-full bg-neutral-400" />
-                      <span className="size-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:140ms]" />
-                      <span className="size-1.5 animate-bounce rounded-full bg-neutral-400 [animation-delay:280ms]" />
-                    </div>
-                  </div>
-                ) : null}
-              </div>
-
-              {/* Quick suggestions */}
-              <div className="flex gap-1.5 overflow-x-auto border-t border-black/8 bg-white px-3 py-2.5">
-                {suggestions.map((suggestion) => (
-                  <button
-                    key={suggestion}
-                    type="button"
-                    onClick={() => sendMessage(suggestion)}
-                    className="inline-flex shrink-0 items-center gap-1 rounded-full border border-black/12 bg-[#fafaf9] px-3 py-1.5 text-caption text-[#222] transition-all hover:border-black/30 hover:bg-white active:scale-95"
-                  >
-                    <SparkleIcon className="text-accent size-3" />
-                    <span>{suggestion}</span>
-                  </button>
-                ))}
-              </div>
-
-              {/* Input Bar */}
-              <form
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  void sendMessage(input);
-                }}
-                className="flex items-center gap-2 border-t border-black/8 bg-white px-3 py-2.5"
-              >
-                <input
-                  type="text"
-                  value={input}
-                  onChange={(event) => setInput(event.target.value)}
-                  placeholder="Ask about properties, prices, inspections..."
-                  aria-label="Message Dexta AI Concierge"
-                  className="h-10 flex-1 rounded-xl bg-[#f5f5f4] px-3.5 text-base text-[#111] placeholder:text-neutral-500 focus:ring-1 focus:ring-black/20 focus:outline-none sm:text-body-sm"
-                />
-                <button
-                  type="submit"
-                  disabled={!input.trim() || isLoading}
-                  aria-label="Send message"
-                  className="bg-accent flex size-10 shrink-0 items-center justify-center rounded-xl text-white transition-all hover:brightness-110 active:scale-95 disabled:opacity-40"
+              {/* Modern Input Bar */}
+              <div className="border-t border-black/8 bg-white px-3 pt-2.5 pb-3">
+                <form
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    void sendMessage(input);
+                  }}
+                  className="flex items-center gap-2 rounded-xl border border-black/10 bg-[#f6f5f2] p-1.5 transition-all focus-within:border-black/25 focus-within:bg-white focus-within:shadow-xs"
                 >
-                  <SendIcon className="size-4" />
-                </button>
-              </form>
+                  <input
+                    type="text"
+                    value={input}
+                    onChange={(event) => setInput(event.target.value)}
+                    placeholder="Ask about properties, prices, inspections..."
+                    aria-label="Message Dexta AI Concierge"
+                    className="h-9 flex-1 bg-transparent px-2.5 text-base text-[#111] placeholder:text-neutral-500 focus:outline-none sm:text-body-sm"
+                  />
+                  <button
+                    type="submit"
+                    disabled={!input.trim() || isLoading}
+                    aria-label="Send message"
+                    className="bg-accent flex size-9 shrink-0 items-center justify-center rounded-lg text-white shadow-xs transition-all hover:brightness-110 active:scale-95 disabled:opacity-40"
+                  >
+                    <SendIcon className="size-4" />
+                  </button>
+                </form>
+              </div>
             </>
           ) : (
-            <div className="flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#fafaf9] p-4 sm:p-5">
-              <div className="rounded-xl border border-black/8 bg-white p-3.5">
-                <div className="flex items-center gap-2">
-                  <span className="size-2 rounded-full bg-emerald-500" />
-                  <p className="text-body-sm font-medium text-[#111]">
-                    Dedicated Customer Advisory
-                  </p>
+            <div className="animate-msg-in min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain p-3.5 sm:p-5">
+              {/* Luxury Support Status Card */}
+              <div className="rounded-2xl bg-linear-to-br from-[#121212] to-[#260a0a] p-4 text-white shadow-sm">
+                <div className="flex items-center justify-between gap-2">
+                  <div className="flex items-center gap-2">
+                    <span className="size-2 rounded-full bg-emerald-400" />
+                    <p className="text-body-sm font-semibold">Client Advisory Desk</p>
+                  </div>
+                  <span className="rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-medium text-white/90">
+                    ~5 min reply
+                  </span>
                 </div>
-                <p className="mt-1 text-caption leading-relaxed text-neutral-600">
-                  Available Mon–Sat, 8:00 AM – 6:00 PM WAT for private inspections, title
-                  documentation, and investment inquiries.
+                <p className="mt-1.5 text-caption leading-relaxed text-white/75">
+                  Speak directly with a Dexta Africa property specialist for private inspections,
+                  title verification, and milestone plans (Mon–Sat, 8 AM – 6 PM WAT).
                 </p>
               </div>
 
@@ -474,17 +714,20 @@ export function ConciergeWidget() {
                     page: pathname,
                   })
                 }
-                className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-black/25 hover:shadow-xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-black/25 hover:shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700">
                     <WhatsAppIcon className="size-5" />
                   </span>
                   <div>
-                    <p className="text-body-sm font-medium text-[#111]">WhatsApp Live Desk</p>
-                    <p className="text-caption text-neutral-600">
-                      Instant reply from a property advisor
-                    </p>
+                    <div className="flex items-center gap-2">
+                      <p className="text-body-sm font-semibold text-[#111]">WhatsApp Live Desk</p>
+                      <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[10px] font-medium text-emerald-700">
+                        Fastest
+                      </span>
+                    </div>
+                    <p className="text-caption text-neutral-600">Instant chat with an advisor</p>
                   </div>
                 </div>
                 <ArrowUpRightIcon className="text-accent size-4 shrink-0" />
@@ -499,14 +742,14 @@ export function ConciergeWidget() {
                     page: pathname,
                   })
                 }
-                className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-black/25 hover:shadow-xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-black/25 hover:shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <span className="bg-accent/10 text-accent flex size-10 shrink-0 items-center justify-center rounded-xl">
                     <PhoneIcon className="size-5" />
                   </span>
                   <div>
-                    <p className="text-body-sm font-medium text-[#111]">Call Advisory Team</p>
+                    <p className="text-body-sm font-semibold text-[#111]">Call Advisory Team</p>
                     <p className="text-caption text-neutral-600">
                       {INSPECTION_CONTACT.phoneDisplay}
                     </p>
@@ -517,14 +760,14 @@ export function ConciergeWidget() {
 
               <a
                 href={INSPECTION_CONTACT.emailHref}
-                className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 transition-all hover:-translate-y-0.5 hover:border-black/25 hover:shadow-xs"
+                className="flex items-center justify-between gap-3 rounded-xl border border-black/10 bg-white p-3.5 shadow-xs transition-all hover:-translate-y-0.5 hover:border-black/25 hover:shadow-sm"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 text-[#111]">
                     <MailIcon className="size-5" />
                   </span>
                   <div>
-                    <p className="text-body-sm font-medium text-[#111]">Email Client Services</p>
+                    <p className="text-body-sm font-semibold text-[#111]">Email Client Services</p>
                     <p className="text-caption text-neutral-600">{INSPECTION_CONTACT.email}</p>
                   </div>
                 </div>
@@ -534,7 +777,7 @@ export function ConciergeWidget() {
               <Link
                 href={ROUTES.CONTACT}
                 onClick={() => setOpen(false)}
-                className="bg-accent flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-body-sm font-medium text-white transition-all hover:brightness-110 active:scale-95"
+                className="bg-accent flex w-full items-center justify-center gap-2 rounded-xl px-4 py-3 text-body-sm font-medium text-white shadow-xs transition-all hover:brightness-110 active:scale-95"
               >
                 <span>Open Direct Inquiry Form</span>
                 <ArrowUpRightIcon className="size-4" />
@@ -562,21 +805,26 @@ export function ConciergeWidget() {
           open ? "Close Dexta Africa Virtual Assistant" : "Open Dexta Africa Virtual Assistant"
         }
         className={cn(
-          "group fixed right-4 bottom-4 z-50 flex items-center gap-2.5 rounded-full border border-white/15 bg-linear-to-r from-[#111] to-[#1f1f1f] px-4 py-3 text-white shadow-[0_14px_34px_rgba(0,0,0,0.3)] transition-all duration-300 hover:scale-105 hover:border-white/30 active:scale-95 sm:right-7 sm:bottom-6",
+          "group fixed right-3.5 bottom-3.5 z-50 flex items-center gap-2.5 rounded-full border border-white/20 bg-linear-to-r from-[#111] via-[#1c1c1c] to-[#2a0a0a] py-2 pr-4 pl-2 text-white shadow-[0_14px_36px_rgba(0,0,0,0.34)] transition-all duration-300 hover:scale-105 hover:border-white/35 active:scale-95 sm:right-7 sm:bottom-6 sm:py-2.5 sm:pr-4.5 sm:pl-2.5",
           !open && "animate-concierge-float",
         )}
       >
-        <span className="relative flex size-8 shrink-0 items-center justify-center rounded-full bg-white/10">
+        <span className="bg-accent relative flex size-9 shrink-0 items-center justify-center rounded-full shadow-[0_4px_14px_rgba(226,27,27,0.45)]">
           {!open ? (
-            <span className="bg-accent/45 absolute inset-0 animate-ping rounded-full" />
+            <span className="bg-accent/55 absolute inset-0 animate-ping rounded-full" />
           ) : null}
           {open ? (
             <CloseIcon className="relative size-4 text-white" />
           ) : (
-            <ChatBubbleIcon className="text-accent relative size-4" />
+            <ChatBubbleIcon className="relative size-4 text-white" />
           )}
+          {!open ? (
+            <span className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-400 ring-2 ring-[#141414]" />
+          ) : null}
         </span>
-        <span className="text-body-sm font-medium">{open ? "Close" : "Ask Dexta"}</span>
+        <span className="text-body-sm font-medium tracking-tight">
+          {open ? "Close" : "Ask Dexta"}
+        </span>
       </button>
     </>
   );
