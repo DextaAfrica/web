@@ -2,6 +2,7 @@ import type { Viewport } from "next";
 import type { ReactNode } from "react";
 import { RouteTracker } from "@/components/analytics/route-tracker";
 import { ScrollProgressBar } from "@/components/ui";
+import { ConciergeWidget } from "@/features/concierge";
 import { constructMetadata } from "@/lib/seo";
 import "./globals.css";
 
@@ -34,6 +35,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to main content
         </a>
         {children}
+        <ConciergeWidget />
       </body>
     </html>
   );

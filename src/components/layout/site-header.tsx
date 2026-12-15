@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { buttonVariants, Container } from "@/components/ui";
 import { INSPECTION_CONTACT } from "@/features/inspection/config";
 import { useScrolled } from "@/hooks/use-scrolled";
+import { trackEvent } from "@/lib/analytics";
 import { cn } from "@/lib/cn";
 import { ROUTES } from "@/lib/routes";
 import { DextaLogo } from "./dexta-logo";
@@ -20,7 +21,7 @@ const NAV_LINKS = [
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const dialogRef = useRef<HTMLDialogElement>(null);
-  const scrolled = useScrolled(16);
+  const scrolled = useScrolled(24);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -36,20 +37,28 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-40 text-text-inverse transition-all duration-200",
+        "sticky top-0 z-40 text-text-inverse transition-all duration-300 ease-out",
         scrolled
-          ? "border-b border-white/10 bg-surface-dark/95 shadow-md backdrop-blur-md"
-          : "border-b border-transparent bg-surface-dark",
+          ? "border-b border-white/12 bg-surface-dark/90 shadow-lg backdrop-blur-xl"
+          : "border-b border-white/5 bg-surface-dark",
       )}
     >
       <Container>
-        <div className="flex h-18 items-center justify-between gap-4 sm:h-20 lg:h-24">
-          <Link href={ROUTES.HOME} className="text-text-inverse">
+        <div
+          className={cn(
+            "flex items-center justify-between gap-4 transition-[height] duration-300 ease-out",
+            scrolled ? "h-16 sm:h-18" : "h-18 sm:h-20 lg:h-24",
+          )}
+        >
+          <Link
+            href={ROUTES.HOME}
+            className="text-text-inverse transition-transform duration-200 hover:opacity-90"
+          >
             <DextaLogo size="sm" />
           </Link>
 
-          <div className="flex items-center gap-8 lg:gap-12">
-            <nav aria-label="Primary navigation" className="hidden items-center gap-9 md:flex">
+          <div className="flex items-center gap-8 lg:gap-10">
+            <nav aria-label="Primary navigation" className="hidden items-center gap-8 md:flex">
               {NAV_LINKS.map((item) => {
                 const isActive =
                   typeof item.href === "string" &&
@@ -59,8 +68,10 @@ export function SiteHeader() {
                     key={item.label}
                     href={item.href}
                     className={cn(
-                      "text-[15px] leading-5 font-normal transition-opacity hover:opacity-80",
-                      isActive ? "text-brand-primary" : "text-text-inverse",
+                      "relative py-2 text-[15px] leading-5 font-normal transition-colors duration-200 after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:origin-left after:bg-brand-primary after:transition-transform after:duration-300 after:ease-out",
+                      isActive
+                        ? "text-text-inverse after:scale-x-100"
+                        : "text-text-onDarkMuted after:scale-x-0 hover:text-text-inverse hover:after:scale-x-100",
                     )}
                   >
                     {item.label}
@@ -71,10 +82,13 @@ export function SiteHeader() {
 
             <Link
               href={ROUTES.BOOK_INSPECTION}
+              onClick={() =>
+                trackEvent("cta_click", { location: "header", label: "Book an Inspection" })
+              }
               className={buttonVariants({
                 variant: "primary",
-                size: "md",
-                className: "hidden sm:inline-flex",
+                size: scrolled ? "sm" : "md",
+                className: "hidden transition-all duration-300 sm:inline-flex",
               })}
             >
               Book an Inspection
@@ -110,7 +124,7 @@ export function SiteHeader() {
         onClose={() => setMenuOpen(false)}
         className="m-0 h-dvh max-h-none w-screen max-w-none bg-surface-dark p-6 text-text-inverse backdrop:bg-black/80 sm:p-8"
       >
-        <div className="mx-auto flex h-full max-w-lg flex-col justify-between pb-4">
+        <div className="animate-hero-in mx-auto flex h-full max-w-lg flex-col justify-between pb-4">
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-5">
               <Link href={ROUTES.HOME} onClick={() => setMenuOpen(false)}>
