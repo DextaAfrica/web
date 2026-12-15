@@ -135,11 +135,32 @@
 
 @keyframes dext-concierge-float {
   0%,
+  55%,
   100% {
-    transform: translate3d(0, 0, 0);
+    transform: translate3d(0, 0, 0) scale(1);
   }
-  50% {
-    transform: translate3d(0, -5px, 0);
+  65% {
+    transform: translate3d(0, -10px, 0) scale(1.03);
+  }
+  75% {
+    transform: translate3d(0, 0, 0) scale(0.98);
+  }
+  84% {
+    transform: translate3d(0, -5px, 0) scale(1.015);
+  }
+  92% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes dext-msg-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
   }
 }
 
@@ -156,7 +177,11 @@
 }
 
 .animate-concierge-float {
-  animation: dext-concierge-float 3.6s ease-in-out infinite;
+  animation: dext-concierge-float 2.8s cubic-bezier(0.34, 1.56, 0.64, 1) infinite;
+}
+
+.animate-msg-in {
+  animation: dext-msg-in 260ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .marquee-mask {
@@ -204,7 +229,8 @@
   .animate-hero-in,
   .animate-marquee,
   .animate-chat-pop,
-  .animate-concierge-float {
+  .animate-concierge-float,
+  .animate-msg-in {
     animation: none !important;
   }
 
