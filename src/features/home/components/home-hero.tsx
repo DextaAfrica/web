@@ -48,14 +48,16 @@ export function HomeHero() {
             <div>
               <Eyebrow className="animate-hero-in inline-block">Dexta Africa Real Estate</Eyebrow>
 
-              <h1
+              <Heading
+                as="h1"
+                size="hero"
                 style={{ animationDelay: "80ms" }}
-                className="animate-hero-in mt-4 font-display text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.02em] text-text-inverse"
+                className="animate-hero-in mt-4 text-text-inverse"
               >
                 Live. Invest.
                 <br />
                 Build a Legacy.
-              </h1>
+              </Heading>
 
               <Text
                 style={{ animationDelay: "140ms" }}

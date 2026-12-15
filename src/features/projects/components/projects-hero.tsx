@@ -23,29 +23,27 @@ export function ProjectsHero() {
 
             <Heading
               as="h1"
-              size="display-xl"
-              style={{ animationDelay: "90ms" }}
-              className="animate-hero-in mt-4 font-medium tracking-[-0.02em] text-text-inverse"
+              size="hero"
+              style={{ animationDelay: "80ms" }}
+              className="animate-hero-in mt-4 text-text-inverse"
             >
-              Purposeful
-              <br />
-              Developments.
+              Purposeful Developments.
               <br />
               Lasting Value.
             </Heading>
 
             <Text
-              style={{ animationDelay: "180ms" }}
+              style={{ animationDelay: "140ms" }}
               variant="lead"
-              className="animate-hero-in mt-6 max-w-128 text-text-onDarkMuted sm:mt-7"
+              className="animate-hero-in mt-5 max-w-lg text-text-onDarkMuted"
             >
               Explore our residential, land and hospitality developments, with opportunities to
               build, own a home or invest in promising properties.
             </Text>
 
             <div
-              style={{ animationDelay: "260ms" }}
-              className="animate-hero-in mt-9 flex w-full flex-col gap-3 sm:mt-11 sm:w-auto sm:flex-row sm:items-center"
+              style={{ animationDelay: "200ms" }}
+              className="animate-hero-in mt-8 flex w-full flex-col gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:items-center"
             >
               <a
                 href="#properties-grid"

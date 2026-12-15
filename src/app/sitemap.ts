@@ -32,6 +32,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.8,
     },
     {
+      url: `${env.NEXT_PUBLIC_SITE_URL}/insights`,
+      lastModified: now,
+      changeFrequency: "weekly",
+      priority: 0.8,
+    },
+    {
       url: `${env.NEXT_PUBLIC_SITE_URL}/book-inspection`,
       lastModified: now,
       changeFrequency: "weekly",

@@ -3,7 +3,7 @@ export const ROUTES = {
   BOOK_INSPECTION: "/book-inspection",
   PROPERTIES: "/projects",
   ABOUT: "/about",
-  INSIGHTS: { pathname: "/", hash: "insights" },
+  INSIGHTS: "/insights",
   FAQ: { pathname: "/", hash: "faq" },
   INSPECTION_FORM: { pathname: "/book-inspection", hash: "inspection-form" },
   PLAN_VISIT: { pathname: "/book-inspection", hash: "plan-visit" },

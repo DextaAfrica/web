@@ -56,7 +56,7 @@ export function ProjectGalleryHero({ project }: { project: ProjectDetail }) {
 
           <Eyebrow className="mt-2">{project.category}</Eyebrow>
 
-          <Heading as="h1" size="display-lg" className="font-medium tracking-[-0.02em]">
+          <Heading as="h1" size="hero" className="mt-1">
             {project.name}
           </Heading>
         </div>
