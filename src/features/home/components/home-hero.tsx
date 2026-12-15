@@ -100,7 +100,7 @@ export function HomeHero() {
               {HERO_METRICS.map((metric) => (
                 <div
                   key={metric.label}
-                  className={`flex flex-col gap-2 px-4 py-6 sm:px-7 sm:py-8 ${metric.surfaceClass}`}
+                  className={`flex flex-col gap-1.5 px-3 py-4 sm:gap-2 sm:px-7 sm:py-8 ${metric.surfaceClass}`}
                 >
                   <AnimatedCounter
                     value={metric.value}

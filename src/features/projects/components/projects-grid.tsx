@@ -35,7 +35,7 @@ export function ProjectsGrid() {
               <div
                 role="tablist"
                 aria-label="Filter properties by type"
-                className="inline-flex flex-wrap border border-border-subtle bg-surface-muted p-1"
+                className="flex w-full flex-nowrap overflow-x-auto border border-border-subtle bg-surface-muted p-1 sm:inline-flex sm:w-auto sm:flex-wrap"
               >
                 {CATEGORY_TABS.map((tab) => {
                   const isActive = selectedGroup === tab.value;
@@ -50,7 +50,7 @@ export function ProjectsGrid() {
                         trackEvent("property_filter_change", { category: tab.value });
                       }}
                       className={cn(
-                        "cursor-pointer px-4 py-2 text-body-sm font-medium transition-colors duration-200",
+                        "shrink-0 cursor-pointer touch-manipulation px-4 py-2 text-body-sm font-medium whitespace-nowrap transition-colors duration-200",
                         isActive
                           ? "bg-surface text-text-primary shadow-xs"
                           : "text-text-secondary hover:text-text-primary",
@@ -97,8 +97,8 @@ export function ProjectsGrid() {
                   <span className="inline-flex bg-black/45 px-4 py-2 text-body-sm font-normal text-text-inverse backdrop-blur-xs">
                     {property.category}
                   </span>
-                  <span className="inline-flex items-center gap-1.5 bg-surface/95 px-3 py-1.5 text-xs font-medium text-text-primary opacity-0 transition-all duration-300 group-hover:opacity-100">
-                    Book Inspection
+                  <span className="inline-flex items-center gap-1.5 bg-surface/95 px-3 py-1.5 text-xs font-medium text-text-primary opacity-100 transition-all duration-300 sm:opacity-0 sm:group-hover:opacity-100">
+                    View Details
                     <img
                       src="/images/brand/arrow-up-right.svg"
                       alt=""
@@ -110,7 +110,7 @@ export function ProjectsGrid() {
                   </span>
                 </div>
 
-                <div className="relative z-10 flex items-end justify-between gap-4">
+                <div className="relative z-10 flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
                   <div className="flex flex-col gap-1">
                     <Heading as="h3" size="lg" className="font-medium text-text-inverse">
                       {property.name}

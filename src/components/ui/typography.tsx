@@ -6,7 +6,7 @@ const headingVariants = createVariants({
   base: "font-display font-semibold text-text-primary text-balance",
   variants: {
     size: {
-      hero: "text-[clamp(2.5rem,4.8vw,4.25rem)] leading-[1.02] font-medium tracking-[-0.02em]",
+      hero: "text-[clamp(2.125rem,4.8vw,4.25rem)] leading-[1.04] font-medium tracking-[-0.02em] sm:leading-[1.02]",
       "display-xl": "text-display-xl",
       "display-lg": "text-display-lg",
       xl: "text-heading-xl",

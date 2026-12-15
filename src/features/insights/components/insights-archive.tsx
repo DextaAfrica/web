@@ -93,7 +93,7 @@ export function InsightsArchive() {
                 <div
                   role="tablist"
                   aria-label="Filter insights by category"
-                  className="inline-flex flex-wrap border border-border-subtle bg-surface-muted p-1"
+                  className="flex w-full flex-nowrap overflow-x-auto border border-border-subtle bg-surface-muted p-1 sm:inline-flex sm:w-auto sm:flex-wrap"
                 >
                   {INSIGHT_CATEGORIES.map((category) => {
                     const isActive = selectedCategory === category;
@@ -108,7 +108,7 @@ export function InsightsArchive() {
                           trackEvent("property_filter_change", { category });
                         }}
                         className={cn(
-                          "cursor-pointer px-4 py-2 text-body-sm font-medium transition-colors duration-200",
+                          "shrink-0 cursor-pointer touch-manipulation px-4 py-2 text-body-sm font-medium whitespace-nowrap transition-colors duration-200",
                           isActive
                             ? "bg-surface text-text-primary shadow-xs"
                             : "text-text-secondary hover:text-text-primary",
